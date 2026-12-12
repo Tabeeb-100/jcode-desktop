@@ -507,7 +507,7 @@ ipcMain.on('chat:send', (e, payload) => {
   args.push(cleanMessage.startsWith('/') ? cleanMessage : modeInstruction + customBlock + cleanMessage);
   const child = spawn(bin, args, { cwd: sCwd, windowsHide: true, shell: false, env: { ...process.env, USERPROFILE: process.env.USERPROFILE || HOME_DIR, HOME: process.env.HOME || HOME_DIR } });
   runs.set(id, child);
-  let buf = '', sawFinal = false;
+  let buf = '', sawFinal = false, killTimer = null;
   const send = (type, data) => { if (win && !win.isDestroyed()) win.webContents.send('chat:event', { id, type, ...data }); };
   child.stdout.setEncoding('utf8');
   child.stdout.on('data', (chunk) => {
@@ -519,7 +519,13 @@ ipcMain.on('chat:send', (e, payload) => {
       try {
         const ev = JSON.parse(line);
         classify(ev, send);
-        if (ev && (ev.type === 'done' || ev.type === 'result' || ev.done === true)) sawFinal = true;
+        if (ev && (ev.type === 'done' || ev.type === 'result' || ev.done === true)) {
+          sawFinal = true;
+          /* The CLI sometimes streams its final answer but then hangs instead of
+             exiting (observed 35+ min). The turn only completes on process close,
+             so force-exit shortly after the final event. */
+          if (!killTimer) killTimer = setTimeout(() => { try { child.kill(); } catch {} }, 8000);
+        }
       } catch { send('text', { text: line }); }
     }
   });
@@ -527,6 +533,7 @@ ipcMain.on('chat:send', (e, payload) => {
   child.stderr.on('data', (d) => { const t = String(d).trim(); if (t && !/update/i.test(t)) send('stderr', { text: t }); });
   child.on('error', (err) => send('error', { text: 'Could not start jcode (' + bin + '): ' + err.message + '. Start the app from a terminal where jcode is on PATH, or set JCODE_BIN.' }));
   child.on('close', (code) => {
+    if (killTimer) clearTimeout(killTimer);
     runs.delete(id);
     if (buf.trim()) { try { classify(JSON.parse(buf.trim()), send); } catch { send('text', { text: buf }); } }
     send('done', { code, sawFinal });
