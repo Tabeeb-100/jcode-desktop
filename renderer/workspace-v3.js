@@ -1664,7 +1664,7 @@
     modalRoot.innerHTML = '<div class="modal-backdrop"><div class="modal setv3">' +
       '<h2>Settings</h2><p class="desc">Saved locally in this app. The agent runs through your local <code>jcode</code> binary — keys stay in jcode\'s own config, never in this UI.</p>' +
       '<div class="set-tabs" id="setTabs">' +
-      ['General', 'Appearance', 'Model & provider', 'Chat', 'Code', 'Shortcuts', 'Privacy'].map((t, i) => '<button class="set-tab' + (i === 0 ? ' active' : '') + '" data-tab="' + t + '">' + t + '</button>').join('') +
+      ['General', 'Appearance', 'Model', 'Chat', 'Code', 'Shortcuts', 'Privacy'].map((t, i) => '<button class="set-tab' + (i === 0 ? ' active' : '') + '" data-tab="' + t + '">' + t + '</button>').join('') +
       '</div><div id="setBody"></div>' +
       '<div class="modal-actions"><span class="conn-pill ' + (connOk ? 'ok' : 'off') + '" style="margin-right:auto"><span class="dot"></span>' + (connOk ? 'Agent ready' : hasBridge() ? 'Agent not found' : 'Browser preview — no agent') + '</span><button class="btn" id="setCancel3">Cancel</button><button class="btn primary" id="setSave3">Save</button></div>' +
       '</div></div>';
@@ -1679,8 +1679,7 @@
         '<div class="set-row"><div class="lab"><b>Theme</b><span>Light is warm paper; Dark is deep charcoal. System follows Windows.</span></div><select id="svTheme">' + ['light', 'dark', 'system'].map((t) => '<option value="' + t + '"' + (pending.theme === t ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div>' +
         '<div class="set-row"><div class="lab"><b>Editor font size</b><span>Code workspace only.</span></div><select id="svFont">' + [13.5, 15, 16.5, 18].map((s) => '<option value="' + s + '"' + (pending.fontSize === s ? ' selected' : '') + '>' + s + 'px</option>').join('') + '</select></div>' +
         '<div class="set-row"><div class="lab"><b>Word wrap in editor</b><span>Wrap long lines instead of horizontal scrolling.</span></div><button class="switch' + (pending.wordWrap ? ' on' : '') + '" id="svWrap" aria-label="Toggle word wrap"></button></div>',
-      'Model & provider': () =>
-        '<div class="set-row"><div class="lab"><b>Provider</b><span>Sent to <code>jcode run -p</code>. “auto” uses your jcode default. Configure keys inside jcode itself.</span></div><select id="svProvider">' + providers.map((p) => '<option value="' + p + '"' + (pending.provider === p ? ' selected' : '') + '>' + p + '</option>').join('') + '</select></div>' +
+      'Model': () =>
         '<div class="set-row"><div class="lab"><b>Model override</b><span>Blank = provider default. Example: claude-sonnet-4-5.</span></div><input type="text" id="svModel" value="' + esc(pending.model) + '" placeholder="provider default"></div>' +
         '<div class="set-row"><div class="lab"><b>Agent autonomy</b><span>Sets the agent instruction mode: auto-approve tools, plan first with no edits, or ask before edits.</span></div><select id="svAutonomy">' + [['auto', 'Auto-approve tools'], ['plan', 'Plan first (no edits)'], ['ask', 'Ask before edits']].map(([v, l]) => '<option value="' + v + '"' + (pending.autonomy === v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></div>' +
         '<div class="set-row"><div class="lab"><b>Custom instructions</b><span>Extra instructions included with agent prompts.</span></div><textarea id="svCustom" rows="3">' + esc(pending.customInstructions) + '</textarea></div>' +

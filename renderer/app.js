@@ -877,11 +877,19 @@ $('#liveBtn').addEventListener('click', async () => {
 
 /* ---------- menus: model / folder / share / settings ---------- */
 const PROVIDERS = ['auto', 'jcode', 'claude', 'openai', 'openai-api', 'openrouter', 'deepseek', 'groq', 'ollama', 'lmstudio', 'copilot', 'gemini', 'cursor', 'xai', 'mistral', 'togetherai', 'perplexity', 'zai'];
+/* Model picker (not provider): picking a model sets Provider=Auto and lets
+   the jcode CLI resolve the model to its provider (built-in or custom
+   catalog entry such as the local Qwen4). */
+const MODEL_PRESETS = [
+  { label: 'Qwen4 35B Abliterated (Local)', model: 'qwen4-abliterated-iq2xs' },
+  { label: 'Muse Ember 1.1 Free', model: 'meta/muse-ember-1.1:free' },
+  { label: 'Kado', model: 'kado' },
+];
 $('#modelBtn').addEventListener('click', function () {
   this.setAttribute('data-menu-anchor', '1');
-  const items = PROVIDERS.map((p) => '<button class="menu-item" data-p="' + p + '">' + (S.settings.provider === p ? I.check : I.sparkles) + esc(p) + (p === S.settings.provider ? '<span class="sub">active</span>' : '') + '</button>').join('');
-  const m = openMenu(this, '<div class="menu-label">Provider</div>' + items + '<div class="menu-sep"></div><button class="menu-item" id="miCustomModel">' + I.gear + 'Custom model…<span class="sub">' + esc(S.settings.model || 'default') + '</span></button>');
-  m.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => { S.settings.provider = b.dataset.p; save(); updateChrome(); closeMenus(); toast('Provider: ' + b.dataset.p); }));
+  const items = MODEL_PRESETS.map((mm) => '<button class="menu-item" data-m="' + esc(mm.model) + '">' + (S.settings.model === mm.model ? I.check : I.sparkles) + esc(mm.label) + '<span class="sub">' + esc(mm.model) + '</span></button>').join('');
+  const m = openMenu(this, '<div class="menu-label">Model</div>' + items + '<div class="menu-sep"></div><button class="menu-item" id="miCustomModel">' + I.gear + 'Custom model…<span class="sub">' + esc(S.settings.model || 'default') + '</span></button>');
+  m.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => { S.settings.model = b.dataset.m; S.settings.provider = 'auto'; save(); updateChrome(); closeMenus(); toast('Model: ' + b.dataset.m); }));
   m.querySelector('#miCustomModel').addEventListener('click', () => { closeMenus(); openSettings(); });
 });
 async function pickFolderFlow() {
