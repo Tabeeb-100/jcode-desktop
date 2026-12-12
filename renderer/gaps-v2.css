@@ -84,31 +84,3 @@ mark.chat-find-hl.on{background:#ff9d45;outline:2px solid var(--gap-clay);outlin
 #svCustom{width:100%;min-height:66px;resize:vertical;padding:9px 11px;border-radius:11px;border:1px solid var(--gap-line);background:transparent;color:inherit;font:inherit;font-size:13px;line-height:1.5;outline:none}
 #svCustom:focus{border-color:var(--gap-clay)}
 
-/* ---------- Code landing: centered hero (glow + greeting + centered prompt) ----------
-   Only while #codeRoot.code-landing (fresh Code session, before the first
-   prompt / before </> Code opens the editor workspace). Once a session
-   starts the class is removed and the terminal layout returns unchanged. */
-body.mode-code #codeRoot.code-landing::before{
-  content:"";position:absolute;left:50%;top:-190px;width:880px;height:440px;transform:translateX(-50%);
-  background:radial-gradient(ellipse at center, rgba(224,122,82,.42), rgba(217,119,87,.18) 46%, transparent 70%);
-  pointer-events:none;z-index:0;
-}
-body.mode-code #codeRoot.code-landing .ws-right{justify-content:center;position:relative;z-index:1}
-body.mode-code #codeRoot.code-landing .agent-feed{
-  flex:0 1 auto!important;width:min(760px,92%)!important;margin:0 auto!important;
-  overflow:visible!important;padding:0!important;text-align:center;
-}
-body.mode-code #codeRoot.code-landing .agent-input{
-  flex:none;width:min(720px,92%)!important;margin:16px auto 0!important;padding:0!important;background:transparent!important;
-}
-body.mode-code #codeRoot.code-landing .agent-empty{text-align:center!important;padding:0!important;max-width:none!important}
-body.mode-code #codeRoot.code-landing .cc6-welcome{
-  flex-direction:column;align-items:center;text-align:center;
-  border:none!important;background:transparent!important;padding:0;margin:0 auto 6px;max-width:640px;
-}
-body.mode-code #codeRoot.code-landing .wl-title{font-size:34px!important;font-weight:700;letter-spacing:-.01em;line-height:1.15}
-body.mode-code #codeRoot.code-landing .wl-sub{font-size:14px;font-weight:600}
-body.mode-code #codeRoot.code-landing .wl-meta{font-size:12.5px}
-body.mode-code #codeRoot.code-landing .cc6-tips{display:flex;flex-direction:column;align-items:center;margin-top:10px}
-body.mode-code #codeRoot.code-landing .cc6-tips .tip{justify-content:center;text-align:center}
-body.mode-code #codeRoot.code-landing .cc6-howto{max-width:560px;margin:14px auto 0;text-align:center}

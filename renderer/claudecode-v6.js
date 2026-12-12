@@ -80,7 +80,7 @@
     return '<div class="cc6-welcome">' +
       '<div class="wl-fig" aria-hidden="true">' + esc(FIG) + '</div>' +
       '<div class="wl-main">' +
-        '<div class="wl-title">Hello' + (userName() !== 'jcode agent' ? ', ' + esc(userName().split(' ')[0]) : '') + ', how can I help?' + actionTail() + '</div>' +
+        '<div class="wl-title">Welcome back' + actionTail() + '</div>' +
         '<div class="wl-sub">Jcode Code</div>' +
         '<div class="wl-meta">' + esc(v) + ' · ' + esc(model) + '<br>' +
         '<span class="dim">cwd</span> ' + esc(cwd) + '</div>' +
