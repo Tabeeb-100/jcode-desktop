@@ -1,0 +1,416 @@
+/* ============================================================
+   claudecode-v4.css — Code mode reskinned as Claude Code (TUI)
+   Loaded AFTER workspace-v3.css. Scoped to body.mode-code so the
+   Chat mode (Claude Desktop style) is untouched.
+   Claude Code look: flat terminal surface, hairline borders,
+   monospace everywhere, clay #d77757, ⏺ tool rows, ⎿ results,
+   ❯ prompt, square corners, no shadows / pills / gradients.
+   ============================================================ */
+
+/* ---------- Claude Code tokens ---------- */
+:root{
+  --cc-mono:ui-monospace,"Cascadia Mono","Cascadia Code",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  /* light (Claude Code light theme) */
+  --cc-bg:#ffffff;
+  --cc-bg-raised:#ffffff;
+  --cc-fg:#1f1f1f;
+  --cc-fg-2:#4d4d4d;
+  --cc-faint:#8a8a8a;
+  --cc-border:#d9d9d9;
+  --cc-border-strong:#b5b5b5;
+  --cc-clay:#d77757;
+  --cc-clay-dim:#b85a3e;
+  --cc-green:#1a7f37;
+  --cc-green-bg:rgba(26,127,55,.10);
+  --cc-red:#cf222e;
+  --cc-red-bg:rgba(207,34,46,.08);
+  --cc-yellow:#9a6700;
+  --cc-sel:rgba(31,31,31,.08);
+  --cc-sel-clay:rgba(215,119,87,.28);
+  --cc-term-fg:#1f1f1f;
+}
+:root[data-theme="dark"]{
+  --cc-bg:#000000;
+  --cc-bg-raised:#000000;
+  --cc-fg:#ffffff;
+  --cc-fg-2:#a3a3a3;
+  --cc-faint:#757575;
+  --cc-border:#3d3d3d;
+  --cc-border-strong:#5a5a5a;
+  --cc-clay:#d77757;
+  --cc-clay-dim:#d77757;
+  --cc-green:#57c785;
+  --cc-green-bg:rgba(87,199,133,.12);
+  --cc-red:#f47067;
+  --cc-red-bg:rgba(244,112,103,.12);
+  --cc-yellow:#e9b44c;
+  --cc-sel:rgba(255,255,255,.10);
+  --cc-sel-clay:rgba(215,119,87,.35);
+  --cc-term-fg:#e8e8e8;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not([data-theme="dark"]){
+    --cc-bg:#000000; --cc-bg-raised:#000000; --cc-fg:#ffffff; --cc-fg-2:#a3a3a3;
+    --cc-faint:#757575; --cc-border:#3d3d3d; --cc-border-strong:#5a5a5a;
+    --cc-green:#57c785; --cc-green-bg:rgba(87,199,133,.12);
+    --cc-red:#f47067; --cc-red-bg:rgba(244,112,103,.12); --cc-yellow:#e9b44c;
+    --cc-sel:rgba(255,255,255,.10); --cc-sel-clay:rgba(215,119,87,.35); --cc-term-fg:#e8e8e8;
+  }
+}
+
+/* ---------- terminal base ---------- */
+body.mode-code{
+  background:var(--cc-bg);
+  font-family:var(--cc-mono);
+}
+body.mode-code #codeRoot{
+  background:var(--cc-bg);
+  color:var(--cc-fg);
+  font-family:var(--cc-mono);
+  font-size:13px;
+}
+body.mode-code #codeRoot div, body.mode-code #codeRoot span, body.mode-code #codeRoot button,
+body.mode-code #codeRoot input, body.mode-code #codeRoot textarea{
+  font-family:inherit;
+}
+body.mode-code ::selection{background:var(--cc-sel-clay)}
+body.mode-code ::-webkit-scrollbar-thumb{border-radius:0;border:none}
+body.mode-code :focus-visible{outline:1px solid var(--cc-clay);outline-offset:0;box-shadow:none}
+
+/* ---------- global nav (Code mode = terminal chrome) ---------- */
+body.mode-code .gnav{
+  height:40px;
+  background:var(--cc-bg);
+  border-bottom:1px solid var(--cc-border);
+  font-family:var(--cc-mono);
+}
+body.mode-code .gnav-name{font-family:var(--cc-mono);font-size:13px;font-weight:700;color:var(--cc-fg)}
+body.mode-code .gnav-sub{font-family:var(--cc-mono);font-size:11px;color:var(--cc-faint)}
+body.mode-code .gnav-logo{border-radius:2px;border:1px solid var(--cc-border)}
+body.mode-code .mode-switch{background:transparent;border:none;padding:0;border-radius:0;gap:2px}
+body.mode-code .mode-btn{
+  font-family:var(--cc-mono);font-size:12.5px;font-weight:400;height:28px;padding:0 10px;
+  border-radius:2px;color:var(--cc-faint);background:transparent;border:1px solid transparent;
+}
+body.mode-code .mode-btn:hover{color:var(--cc-fg);background:transparent}
+body.mode-code .mode-btn.active{
+  background:transparent;color:var(--cc-clay);box-shadow:none;border-color:var(--cc-border);
+}
+body.mode-code .mode-btn.active svg{color:var(--cc-clay)}
+body.mode-code .mode-btn.active::before{content:"❯ ";color:var(--cc-clay)}
+body.mode-code .gnav-proj{font-family:var(--cc-mono);font-size:12.5px;color:var(--cc-fg-2);border-radius:2px;height:30px}
+body.mode-code .gnav-proj:hover{background:var(--cc-sel);color:var(--cc-fg)}
+body.mode-code .gnav-proj svg{color:var(--cc-clay)}
+body.mode-code .gnav-proj .pj-path{color:var(--cc-faint);font-family:var(--cc-mono)}
+body.mode-code .gnav-search{
+  font-family:var(--cc-mono);font-size:12px;color:var(--cc-faint);
+  border:1px solid var(--cc-border);border-radius:2px;background:transparent;height:30px;
+}
+body.mode-code .gnav-search:hover{border-color:var(--cc-border-strong);color:var(--cc-fg-2)}
+body.mode-code .gnav-search kbd{
+  background:transparent;border:1px solid var(--cc-border);border-bottom-width:1px;border-radius:2px;
+  font-family:var(--cc-mono);color:var(--cc-faint);
+}
+body.mode-code kbd{background:transparent;border:1px solid var(--cc-border);border-bottom-width:1px;border-radius:2px;font-family:var(--cc-mono)}
+body.mode-code .gnav-status{font-family:var(--cc-mono);font-size:12px;color:var(--cc-fg-2)}
+body.mode-code .gnav-icon{border-radius:2px;color:var(--cc-fg-2)}
+body.mode-code .gnav-icon:hover{background:var(--cc-sel);color:var(--cc-fg)}
+body.mode-code .gnav-avatar{background:var(--cc-clay);border-radius:2px;font-family:var(--cc-mono)}
+body.mode-code .ws-code:focus, body.mode-code .ws-code:focus-visible{outline:none;box-shadow:none}
+
+/* ---------- explorer (left pane) ---------- */
+body.mode-code .ws-left{
+  background:var(--cc-bg);border-right:1px solid var(--cc-border);width:240px;
+}
+body.mode-code .ws-head{padding:8px 8px 6px}
+body.mode-code .ws-head .proj-name{
+  font-family:var(--cc-mono);font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;
+  color:var(--cc-fg-2);padding-left:2px;
+}
+body.mode-code .ws-ibtn{border-radius:2px;color:var(--cc-faint)}
+body.mode-code .ws-ibtn:hover{background:var(--cc-sel);color:var(--cc-fg)}
+body.mode-code .ws-search{
+  margin:0 8px 8px;border:1px solid var(--cc-border);border-radius:2px;background:transparent;padding:5px 8px;
+}
+body.mode-code .ws-search:focus-within{border-color:var(--cc-clay)}
+body.mode-code .ws-search svg{color:var(--cc-faint)}
+body.mode-code .ws-search input{font-family:var(--cc-mono);font-size:12.5px;color:var(--cc-fg)}
+body.mode-code .ws-search input::placeholder{color:var(--cc-faint)}
+body.mode-code .ws-tree{font-family:var(--cc-mono);font-size:14px;padding:0 4px 10px}
+body.mode-code .tn-row{height:24px;border-radius:2px;color:var(--cc-fg-2);padding:0 4px}
+body.mode-code .tn-row:hover{background:var(--cc-sel);color:var(--cc-fg)}
+body.mode-code .tn-row.active{background:var(--cc-sel);color:var(--cc-fg);font-weight:700}
+body.mode-code .tn-row .tw{color:var(--cc-faint)}
+body.mode-code .tn-kids{border-left:1px solid var(--cc-border)}
+body.mode-code .tn-row .sz{color:var(--cc-faint);font-family:var(--cc-mono)}
+body.mode-code .tn-input{border:1px solid var(--cc-clay);border-radius:2px;font-family:var(--cc-mono);background:var(--cc-bg);color:var(--cc-fg)}
+body.mode-code .hit-row{border-radius:2px;color:var(--cc-fg-2);font-family:var(--cc-mono)}
+body.mode-code .hit-row:hover{background:var(--cc-sel)}
+body.mode-code .hit-row .hp{color:var(--cc-fg)}
+body.mode-code .ws-empty{color:var(--cc-faint);font-family:var(--cc-mono);font-size:12.5px}
+body.mode-code .ws-foot{border-top:1px solid var(--cc-border);padding:6px;gap:6px}
+body.mode-code .ws-foot button{
+  height:28px;border-radius:2px;font-family:var(--cc-mono);font-size:12px;font-weight:400;
+  border:1px solid var(--cc-border);background:transparent;color:var(--cc-fg-2);
+}
+body.mode-code .ws-foot button:hover{border-color:var(--cc-border-strong);color:var(--cc-fg);background:var(--cc-sel)}
+
+/* ---------- editor pane ---------- */
+body.mode-code .ws-center{background:var(--cc-bg)}
+body.mode-code .ws-tabs{background:var(--cc-bg);border-bottom:1px solid var(--cc-border);padding:0 4px;min-height:34px}
+body.mode-code .ws-tab{
+  font-family:var(--cc-mono);font-size:14px;height:34px;padding:0 8px 0 10px;
+  color:var(--cc-faint);border-bottom:2px solid transparent;border-radius:0;background:transparent;
+}
+body.mode-code .ws-tab:hover{color:var(--cc-fg)}
+body.mode-code .ws-tab.active{color:var(--cc-fg);font-weight:700;border-bottom-color:var(--cc-clay);background:transparent}
+body.mode-code .ws-tab .path{color:var(--cc-faint);font-family:var(--cc-mono)}
+body.mode-code .ws-tab .dirty{background:var(--cc-clay);width:7px;height:7px}
+body.mode-code .ws-tab .tx{border-radius:2px;color:var(--cc-faint)}
+body.mode-code .ws-tab .tx:hover{background:var(--cc-sel);color:var(--cc-fg)}
+body.mode-code .ws-editorbar{
+  border-bottom:1px solid var(--cc-border);background:var(--cc-bg);
+  font-family:var(--cc-mono);font-size:12px;color:var(--cc-faint);padding:3px 8px;
+}
+body.mode-code .ws-editorbar .crumb{font-family:var(--cc-mono);color:var(--cc-faint)}
+body.mode-code .ebtn{border-radius:2px;font-family:var(--cc-mono);font-weight:400;color:var(--cc-fg-2);height:24px}
+body.mode-code .ebtn:hover{background:var(--cc-sel);color:var(--cc-fg)}
+body.mode-code .ebtn.on{background:transparent;color:var(--cc-clay)}
+body.mode-code .ws-find{background:var(--cc-bg);border-bottom:1px solid var(--cc-border)}
+body.mode-code .ws-find input{border:1px solid var(--cc-border);border-radius:2px;background:var(--cc-bg);color:var(--cc-fg);font-family:var(--cc-mono)}
+body.mode-code .ws-find input:focus{border-color:var(--cc-clay)}
+body.mode-code .ws-edwrap{background:var(--cc-bg)}
+body.mode-code .ws-gutter{
+  background:var(--cc-bg);border-right:1px solid var(--cc-border);
+  font-family:var(--cc-mono);color:var(--cc-faint);font-size:15px;line-height:1.62;
+}
+body.mode-code .ws-gutter div.errline{color:var(--cc-red)}
+body.mode-code .ws-code{
+  background:transparent;color:transparent;caret-color:var(--cc-clay);
+  font-family:var(--cc-mono);font-size:15px;line-height:1.62;padding:12px 16px;
+}
+body.mode-code .ws-code::selection{background:var(--cc-sel-clay)}
+body.mode-code .ws-code::placeholder{color:var(--cc-faint)}
+body.mode-code .ws-hl{
+  font-family:var(--cc-mono);font-size:15px;line-height:1.62;padding:12px 16px;color:var(--cc-fg);
+}
+/* terminal syntax palette: clay keywords (Claude Code accent) */
+.ws-hl .tok-k{color:#d77757}.ws-hl .tok-s{color:#7ee2a0}.ws-hl .tok-c{color:#767676;font-style:italic}
+.ws-hl .tok-n{color:#79c0ff}.ws-hl .tok-f{color:#d2a8ff}.ws-hl .tok-t{color:#ffa657}
+:root:not([data-theme="dark"]) .ws-hl .tok-k{color:#b4522e}
+:root:not([data-theme="dark"]) .ws-hl .tok-s{color:#116329}
+:root:not([data-theme="dark"]) .ws-hl .tok-c{color:#8a8a8a}
+:root:not([data-theme="dark"]) .ws-hl .tok-n{color:#0550ae}
+:root:not([data-theme="dark"]) .ws-hl .tok-f{color:#8250df}
+:root:not([data-theme="dark"]) .ws-hl .tok-t{color:#953800}
+body.mode-code .ws-status{
+  background:var(--cc-bg);border-top:1px solid var(--cc-border);
+  font-family:var(--cc-mono);font-size:13px;color:var(--cc-faint);padding:3px 12px;
+}
+body.mode-code .ws-status .st-err{color:var(--cc-red)}
+
+/* ---------- bottom dock (terminal) ---------- */
+body.mode-code .ws-dock{background:var(--cc-bg);border-top:1px solid var(--cc-border)}
+body.mode-code .ws-dockbar{border-bottom:1px solid var(--cc-border);padding:2px 8px;background:var(--cc-bg)}
+body.mode-code .ws-docktab{
+  font-family:var(--cc-mono);font-size:12.5px;font-weight:400;height:26px;padding:0 10px;
+  border-radius:2px;color:var(--cc-faint);background:transparent;border-bottom:2px solid transparent;
+}
+body.mode-code .ws-docktab:hover{color:var(--cc-fg)}
+body.mode-code .ws-docktab.active{background:transparent;color:var(--cc-fg);font-weight:700;border-bottom-color:var(--cc-clay)}
+body.mode-code .term-tab{font-family:var(--cc-mono);border-radius:2px;color:var(--cc-faint)}
+body.mode-code .term-tab.active{background:var(--cc-sel);color:var(--cc-fg)}
+body.mode-code .term-out{
+  background:var(--cc-bg);color:var(--cc-term-fg);
+  font-family:var(--cc-mono);font-size:12.5px;line-height:1.55;padding:10px 14px;
+}
+body.mode-code .term-line{background:var(--cc-bg);border-top:1px solid var(--cc-border);padding:6px 10px}
+body.mode-code .term-line .prompt{font-family:var(--cc-mono);color:var(--cc-clay)}
+body.mode-code .term-in{font-family:var(--cc-mono);color:var(--cc-fg);font-size:12.5px}
+body.mode-code .term-in::placeholder{color:var(--cc-faint)}
+
+/* ---------- canvas pane ---------- */
+body.mode-code .ws-canvas{background:var(--cc-bg);border-left:1px solid var(--cc-border)}
+body.mode-code .canvas-head{border-bottom:1px solid var(--cc-border);padding:6px 10px}
+body.mode-code .canvas-ic{color:var(--cc-clay)}
+body.mode-code .canvas-ttl{font-family:var(--cc-mono);font-size:12.5px;font-weight:700;color:var(--cc-fg)}
+body.mode-code .canvas-state{font-family:var(--cc-mono);color:var(--cc-faint)}
+body.mode-code .canvas-state.run{color:var(--cc-green)}
+body.mode-code .canvas-state.busy{color:var(--cc-clay)}
+body.mode-code .canvas-state.err{color:var(--cc-red)}
+body.mode-code .canvas-bar{background:var(--cc-bg);border-bottom:1px solid var(--cc-border);font-family:var(--cc-mono)}
+body.mode-code .preview-url{border:1px solid var(--cc-border);border-radius:2px;background:transparent;color:var(--cc-fg-2);font-family:var(--cc-mono)}
+body.mode-code .canvas-stage{background:var(--cc-bg);padding:8px}
+body.mode-code .canvas-stage .preview-frame{border:1px solid var(--cc-border);border-radius:0;box-shadow:none;background:#fff}
+body.mode-code .canvas-stage .preview-empty{
+  border:none;background:transparent;color:var(--cc-faint);font-family:var(--cc-mono);font-size:12.5px;
+}
+body.mode-code .preview-empty svg{color:var(--cc-clay)}
+body.mode-code .canvas-foot{border-top:1px solid var(--cc-border);font-family:var(--cc-mono);font-size:11.5px;color:var(--cc-faint)}
+body.mode-code .canvas-foot .dev-on{background:transparent;color:var(--cc-clay);font-weight:700}
+
+/* ---------- agent pane (the Claude Code conversation) ---------- */
+body.mode-code .ws-right{background:var(--cc-bg);border-left:1px solid var(--cc-border)}
+body.mode-code .ws-right-head{border-bottom:1px solid var(--cc-border);padding:8px 14px}
+body.mode-code .ws-right-head .ttl{font-family:var(--cc-mono);font-size:13px;font-weight:700;color:var(--cc-fg)}
+body.mode-code .ws-right-head::before{content:"✳ ";color:var(--cc-clay);font-family:var(--cc-mono);font-size:14px}
+body.mode-code .ws-right-head .sub{font-family:var(--cc-mono);font-size:11px;color:var(--cc-faint)}
+body.mode-code .ctx-meter{height:3px;border-radius:0;background:var(--cc-border)}
+body.mode-code .ctx-meter i{background:var(--cc-clay);border-radius:0}
+body.mode-code .agent-feed{padding:12px 16px;gap:14px;font-family:var(--cc-mono)}
+body.mode-code .agent-empty{color:var(--cc-faint);font-family:var(--cc-mono);font-size:12.5px;line-height:1.7;text-align:left;padding:18px 2px}
+body.mode-code .agent-empty svg{color:var(--cc-clay);width:28px;height:28px;margin-bottom:6px}
+body.mode-code .agent-empty b{color:var(--cc-fg);font-family:var(--cc-mono);font-size:14px;font-weight:700}
+/* tool rows: ⏺ Title — done/running, ⎿ result underneath. No cards. */
+body.mode-code .act-card{border:none;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+body.mode-code .act-head{
+  font-family:var(--cc-mono);font-size:13px;font-weight:700;color:var(--cc-fg);
+  padding:2px 0;cursor:pointer;background:transparent;
+}
+body.mode-code .act-head:hover{background:transparent;color:var(--cc-fg)}
+body.mode-code .act-head::before{content:"⏺ ";color:var(--cc-clay);font-weight:400}
+body.mode-code .act-dot{display:none}
+body.mode-code .act-head .st{color:var(--cc-faint);font-family:var(--cc-mono);font-weight:400;font-size:11.5px}
+body.mode-code .act-head .chev{color:var(--cc-faint)}
+body.mode-code .act-body{
+  border-top:none;padding:2px 0 2px 22px;background:transparent;
+  font-family:var(--cc-mono);font-size:12.5px;line-height:1.6;color:var(--cc-fg-2);max-height:300px;
+}
+body.mode-code .act-body::before{content:"⎿  ";color:var(--cc-faint)}
+/* user prompt echoed with ❯, assistant prose plain */
+body.mode-code .agent-msg{
+  font-family:var(--cc-mono)!important;font-size:13px;line-height:1.65;color:var(--cc-fg)!important;
+  background:transparent!important;border:none!important;border-radius:0!important;
+  padding:2px 0!important;max-width:100%!important;align-self:stretch!important;white-space:pre-wrap;
+}
+body.mode-code .agent-msg.cc-user::before{content:"❯ ";color:var(--cc-clay);font-weight:700}
+/* diffs: flat rows, green/red washes */
+body.mode-code .diff-card{border:1px solid var(--cc-border);border-radius:2px;background:transparent;box-shadow:none}
+body.mode-code .diff-head{font-family:var(--cc-mono);padding:7px 10px}
+body.mode-code .diff-head::before{content:"⏺ ";color:var(--cc-clay)}
+body.mode-code .diff-head .fn{font-family:var(--cc-mono);color:var(--cc-fg);font-size:12.5px}
+body.mode-code .diff-head .tag{border-radius:2px;font-family:var(--cc-mono)}
+body.mode-code .diff-head .tag.new{background:var(--cc-green-bg);color:var(--cc-green)}
+body.mode-code .diff-head .tag.mod{background:rgba(233,180,76,.14);color:var(--cc-yellow)}
+body.mode-code .diff-body{border-top:1px solid var(--cc-border);font-family:var(--cc-mono);font-size:12px}
+body.mode-code .diff-line{padding:0 10px}
+body.mode-code .diff-line.add{background:var(--cc-green-bg);color:var(--cc-green)}
+body.mode-code .diff-line.del{background:var(--cc-red-bg);color:var(--cc-red)}
+body.mode-code .diff-line.ctx{color:var(--cc-faint)}
+body.mode-code .diff-actions{border-top:1px solid var(--cc-border);padding:8px 10px}
+body.mode-code .diff-accept{
+  border-radius:2px;background:var(--cc-clay);color:#fff;font-family:var(--cc-mono);font-weight:700;height:30px;
+}
+body.mode-code .diff-accept:hover{filter:brightness(1.08)}
+body.mode-code .diff-reject{
+  border-radius:2px;border:1px solid var(--cc-border);background:transparent;
+  color:var(--cc-fg-2);font-family:var(--cc-mono);font-weight:400;height:30px;
+}
+body.mode-code .diff-reject:hover{border-color:var(--cc-red);color:var(--cc-red);background:transparent}
+body.mode-code .diff-done{color:var(--cc-faint);font-family:var(--cc-mono);border-top:1px solid var(--cc-border)}
+/* prompt box: the rounded-square input, clay border on focus */
+body.mode-code .agent-input{background:var(--cc-bg);border-top:1px solid var(--cc-border);padding:10px 14px}
+body.mode-code .agent-box{
+  border:1px solid var(--cc-border-strong);border-radius:8px;background:transparent;
+  padding:10px 12px 8px;transition:border-color .15s;
+}
+body.mode-code .agent-box:focus-within{border-color:var(--cc-clay)}
+body.mode-code .agent-ta{font-family:var(--cc-mono);font-size:13px;line-height:1.55;color:var(--cc-fg)}
+body.mode-code .agent-ta::placeholder{color:var(--cc-faint)}
+body.mode-code .agent-bar .hint{font-family:var(--cc-mono);color:var(--cc-faint);font-size:11px}
+body.mode-code .agent-send{border-radius:6px;background:var(--cc-clay);color:#fff;width:30px;height:30px}
+body.mode-code .agent-send:hover{filter:brightness(1.08)}
+body.mode-code .agent-send.stop{background:var(--cc-red)}
+body.mode-code .agent-file-chip{
+  border-radius:2px;background:transparent;border:1px solid var(--cc-clay);
+  color:var(--cc-clay);font-family:var(--cc-mono);font-size:11px;
+}
+
+/* ---------- resize handles / mobile tabs ---------- */
+body.mode-code .ws-resize:hover{background:var(--cc-sel-clay)}
+body.mode-code .ws-resize-h:hover{background:var(--cc-sel-clay)}
+body.mode-code .ws-mtabs{background:var(--cc-bg);border-bottom:1px solid var(--cc-border)}
+body.mode-code .ws-mtab{font-family:var(--cc-mono);font-weight:400;color:var(--cc-faint)}
+body.mode-code .ws-mtab.active{color:var(--cc-fg);border-bottom-color:var(--cc-clay)}
+
+/* ---------- palette + settings (when opened from Code mode) ---------- */
+body.mode-code .cmdk-back{background:rgba(0,0,0,.45);backdrop-filter:none}
+body.mode-code .cmdk{background:var(--cc-bg);border:1px solid var(--cc-border-strong);border-radius:2px;box-shadow:none;font-family:var(--cc-mono)}
+body.mode-code .cmdk-in{border-bottom:1px solid var(--cc-border)}
+body.mode-code .cmdk-in input{font-family:var(--cc-mono);color:var(--cc-fg);font-size:14px}
+body.mode-code .cmdk-item{border-radius:2px;font-family:var(--cc-mono);color:var(--cc-fg-2)}
+body.mode-code .cmdk-item:hover, body.mode-code .cmdk-item.sel{background:var(--cc-sel-clay);color:var(--cc-fg)}
+body.mode-code .cmdk-lab{color:var(--cc-faint);font-family:var(--cc-mono)}
+body.mode-code .cmdk-foot{border-top:1px solid var(--cc-border);color:var(--cc-faint);font-family:var(--cc-mono)}
+body.mode-code .set-tab{font-family:var(--cc-mono);color:var(--cc-faint)}
+body.mode-code .set-tab.active{color:var(--cc-fg);border-bottom-color:var(--cc-clay)}
+body.mode-code .set-row{border-bottom:1px solid var(--cc-border)}
+body.mode-code .switch{border-radius:2px;border:1px solid var(--cc-border-strong);background:transparent}
+body.mode-code .switch::after{border-radius:1px;background:var(--cc-fg-2)}
+body.mode-code .switch.on{background:var(--cc-clay);border-color:var(--cc-clay)}
+body.mode-code .switch.on::after{background:#fff}
+
+/* ============================================================
+   Claude Code layout (2026-12-11): no terminal, no folder pane.
+   The agent session stream is the whole Code screen. The explorer,
+   editor, Canvas and dock stay in the DOM (hidden) so existing JS
+   keeps working, but they are never shown. Folder choice lives in
+   the top bar and the session header, not in a separate section.
+   ============================================================ */
+body.mode-code .ws-left,
+body.mode-code .ws-center,
+body.mode-code .ws-canvas,
+body.mode-code .ws-dock,
+body.mode-code #wsDock,
+body.mode-code .ws-mtabs,
+body.mode-code #wsResizeL,
+body.mode-code #wsResizeC,
+body.mode-code #wsResizeR,
+body.mode-code #wsResizeH,
+body.mode-code .ws-resize,
+body.mode-code .ws-resize-h{display:none!important}
+body.mode-code .ws-body{background:var(--cc-bg)}
+body.mode-code .ws-right{
+  flex:1 1 auto!important;width:auto!important;min-width:0!important;
+  border-left:none;background:var(--cc-bg);
+}
+body.mode-code .cc-sess{
+  flex:none;padding:10px 16px 8px;border-bottom:1px solid var(--cc-border);
+  font-family:var(--cc-mono);
+}
+body.mode-code .cc-sess-line{display:flex;align-items:baseline;gap:6px;font-size:13px}
+body.mode-code .cc-sess-star{color:var(--cc-clay);font-size:14px}
+body.mode-code .cc-sess-proj{color:var(--cc-fg);font-weight:700}
+body.mode-code .cc-sess-sep,body.mode-code .cc-sess-model{color:var(--cc-faint);font-size:12px}
+body.mode-code .cc-sess-model{color:var(--cc-fg-2)}
+body.mode-code .cc-sess-cwd{
+  margin-top:2px;font-size:11.5px;color:var(--cc-faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body.mode-code .ws-right-head{padding:8px 16px}
+body.mode-code .agent-feed{
+  width:100%;max-width:860px;margin:0 auto;padding:16px 20px 20px;
+  align-items:stretch;
+}
+body.mode-code .agent-input{
+  width:100%;max-width:860px;margin:0 auto;padding:10px 20px 14px;
+  background:var(--cc-bg);
+}
+body.mode-code .agent-empty{max-width:560px}
+body.mode-code .agent-box::before{content:"❯ ";color:var(--cc-clay);font-family:var(--cc-mono);font-weight:700}
+body.mode-code .agent-box{display:flex;flex-wrap:wrap}
+body.mode-code .agent-ta{flex:1 1 200px}
+body.mode-code .agent-bar{flex:1 0 100%}
+@media (max-width:900px){
+  body.mode-code .ws-body{position:relative}
+  body.mode-code .ws-right{position:static!important;display:flex!important;width:auto!important}
+  body.mode-code .agent-feed,body.mode-code .agent-input{max-width:none}
+}
+/* slim toolbar row under the session header: keep meter + undo/clear, drop duplicate title */
+body.mode-code .ws-right-head{border-bottom:none;padding:6px 16px 2px}
+body.mode-code .ws-right-head::before{content:none}
+body.mode-code .ws-right-head>div:first-child{display:none}
+body.mode-code .ctx-meter{flex:none;width:96px}
+body.mode-code .agent-ta:focus,body.mode-code .agent-ta:focus-visible{outline:none;box-shadow:none}
+body.mode-code .agent-box{align-items:flex-start}
+body.mode-code .agent-box::before{padding-top:1px}

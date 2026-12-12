@@ -1,0 +1,1 @@
+try{var t=JSON.parse(localStorage.getItem('jcode-desktop-v1')||'{}');var m=(t.settings||{}).theme||'system';var d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.dataset.theme='dark';}catch(e){}

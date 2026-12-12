@@ -1,0 +1,62 @@
+{
+  "name": "jcode-desktop",
+  "version": "1.2.0",
+  "description": "Jcode desktop app: neat modern UI with full Jcode capabilities (Ctrl+K hub, panels, swarm stage)",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:dir": "electron-builder --win dir --x64"
+  },
+  "devDependencies": {
+    "@electron/asar": "^3.4.1",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "dev.jcode.desktop",
+    "productName": "Jcode",
+    "copyright": "Jcode",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "assets/**",
+      "renderer/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Jcode-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Jcode"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}

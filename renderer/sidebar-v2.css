@@ -1,0 +1,112 @@
+/* sidebar-v2.css — isolated nav layer. Safe to load after styles.css.
+   Enhances the existing .sidebar in place, or styles a standalone
+   .sidebar-v2 mount. All rules are namespaced under .sidebar-v2-root
+   or the v2 class names so nothing leaks into the legacy sidebar. */
+:root{
+  --sb2-w:232px; --sb2-w-collapsed:64px;
+  --sb2-gap:2px; --sb2-item-h:34px; --sb2-radius:9px;
+  --sb2-pad-x:10px;
+}
+/* ---------- root / standalone frame ---------- */
+.sidebar-v2-root{
+  --_bg:var(--surface-sidebar,#f5f4ed);
+  --_line:var(--border-line,rgba(11,11,11,.12));
+  --_hover:var(--fill-ghost-hover,rgba(11,11,11,.05));
+  --_active:var(--fill-ghost-selected,rgba(11,11,11,.08));
+  --_txt:var(--text-600,#515151); --_txt-strong:var(--text-900,#0b0b0b);
+  --_muted:var(--text-400,#878787); --_clay:var(--clay-emph,#ba5b3c);
+  --_radius:var(--radius,.5rem);
+  width:var(--sb2-w); min-width:var(--sb2-w); max-width:var(--sb2-w);
+  background:var(--_bg); border-right:1px solid var(--_line);
+  display:flex; flex-direction:column; min-height:0; height:100%;
+  padding:10px 8px; box-sizing:border-box;
+  font-family:var(--font-sans,ui-sans-serif,system-ui,sans-serif);
+  transition:width .22s ease,min-width .22s ease;
+}
+.sidebar-v2-root,[class*="sidebar-v2"]{box-sizing:border-box}
+/* enhance-in-place: when root IS the legacy aside, widen slightly */
+aside.sidebar.sidebar-v2-root{width:var(--sb2-w);min-width:var(--sb2-w)}
+/* collapsed: icon rail (labels hidden, tooltips via title attr) */
+.sidebar-v2-root.sb2-collapsed{width:var(--sb2-w-collapsed);min-width:var(--sb2-w-collapsed)}
+.sidebar-v2-root.sb2-collapsed .sb2-label,
+.sidebar-v2-root.sb2-collapsed .sb2-badge,
+.sidebar-v2-root.sb2-collapsed .sb2-section-title,
+.sidebar-v2-root.sb2-collapsed .sb2-kbd,
+.sidebar-v2-root.sb2-collapsed .sb2-search-input,
+.sidebar-v2-root.sb2-collapsed .sb2-empty,
+.sidebar-v2-root.sb2-collapsed .sb2-session-meta{display:none}
+.sidebar-v2-root.sb2-collapsed .sb2-item,.sidebar-v2-root.sb2-collapsed .sb2-session-item{justify-content:center;padding-left:0;padding-right:0}
+
+/* ---------- head ---------- */
+.sb2-head{display:flex;align-items:center;gap:8px;padding:2px 4px 10px;-webkit-app-region:no-drag}
+.sb2-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.sb2-logo{width:28px;height:28px;border-radius:8px;object-fit:cover;flex:none}
+.sb2-brand-name{font-size:14.5px;font-weight:560;color:var(--_txt-strong);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb2-brand-sub{font-size:11px;color:var(--_muted);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb2-collapse-btn{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:var(--_txt);flex:none;border:none;background:none;cursor:pointer}
+.sb2-collapse-btn:hover{background:var(--_hover);color:var(--_txt-strong)}
+.sb2-collapse-btn svg{width:16px;height:16px}
+.sb2-collapse-btn:focus-visible{outline:2px solid var(--focus-ring,var(--_clay));outline-offset:1px}
+
+/* ---------- primary actions ---------- */
+.sb2-new-chat{display:flex;align-items:center;gap:9px;width:100%;min-height:var(--sb2-item-h);padding:8px var(--sb2-pad-x);border-radius:10px;font-size:14px;font-weight:520;color:var(--_txt-strong);background:var(--fill-card,rgba(11,11,11,.03));border:1px solid var(--_line);cursor:pointer;font-family:inherit}
+.sb2-new-chat:hover{background:var(--_active);border-color:var(--border-strong,var(--_line))}
+.sb2-new-chat svg{width:16px;height:16px;color:var(--_clay);flex:none}
+.sb2-new-chat:focus-visible{outline:2px solid var(--focus-ring,var(--_clay));outline-offset:1px}
+
+/* ---------- search ---------- */
+.sb2-search{display:flex;align-items:center;gap:7px;margin-top:8px;padding:0 8px;min-height:32px;border-radius:var(--_radius);background:var(--fill-field,rgba(11,11,11,.04));border:1px solid transparent;color:var(--_muted)}
+.sb2-search:focus-within{border-color:var(--border-strong,var(--_line));background:var(--surface-2,#fff);color:var(--_txt-strong)}
+.sb2-search svg{width:14px;height:14px;flex:none}
+.sb2-search-input{flex:1;min-width:0;border:none;background:none;outline:none;font:inherit;font-size:13px;color:var(--_txt-strong)}
+.sb2-search-input::placeholder{color:var(--_muted)}
+.sb2-search-clear{border:none;background:none;color:var(--_muted);cursor:pointer;display:none;padding:2px;border-radius:5px;flex:none}
+.sb2-search-clear:hover{color:var(--_txt-strong)}
+.sb2-search-clear svg{width:12px;height:12px}
+.sb2-search.has-query .sb2-search-clear{display:inline-flex}
+.sb2-kbd{font-size:10.5px;color:var(--_muted);border:1px solid var(--_line);border-bottom-width:2px;border-radius:5px;padding:0 4px;line-height:1.5;flex:none;background:var(--surface-2,#fff)}
+
+/* ---------- grouped nav ---------- */
+.sb2-scroll{overflow-y:auto;flex:1;min-height:0;padding-right:2px;margin-top:4px}
+.sb2-section{margin-top:12px}
+.sb2-section:first-child{margin-top:6px}
+.sb2-section-title{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:580;letter-spacing:.06em;text-transform:uppercase;color:var(--_muted);padding:4px var(--sb2-pad-x) 5px}
+.sb2-section-action{border:none;background:none;color:var(--_muted);cursor:pointer;display:inline-flex;padding:2px;border-radius:5px}
+.sb2-section-action:hover{color:var(--_txt-strong);background:var(--_hover)}
+.sb2-section-action svg{width:13px;height:13px}
+.sb2-nav{display:flex;flex-direction:column;gap:var(--sb2-gap)}
+.sb2-item{display:flex;align-items:center;gap:9px;width:100%;min-height:var(--sb2-item-h);padding:6px var(--sb2-pad-x);border-radius:var(--sb2-radius);font-size:13.5px;font-weight:435;color:var(--_txt);text-align:left;border:none;background:none;cursor:pointer;font-family:inherit}
+.sb2-item:hover{background:var(--_hover);color:var(--_txt-strong)}
+.sb2-item.is-active{background:var(--_active);color:var(--_txt-strong);font-weight:520}
+.sb2-item:focus-visible,.sb2-session-item:focus-visible{outline:2px solid var(--focus-ring,var(--_clay));outline-offset:-1px}
+.sb2-item svg{width:16px;height:16px;flex:none}
+.sb2-item .sb2-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb2-badge{flex:none;min-width:20px;text-align:center;font-size:11px;font-weight:560;line-height:1.6;padding:0 6px;border-radius:var(--radius-full,999px);background:var(--_hover);color:var(--_muted)}
+.sb2-badge.is-on{background:var(--_clay);color:#fff}
+.sb2-spacer{flex:1}
+.sb2-sep{height:1px;background:var(--_line);margin:10px 6px 2px}
+
+/* ---------- sessions list ---------- */
+.sb2-session-list{display:flex;flex-direction:column;gap:var(--sb2-gap)}
+.sb2-session-item{display:flex;align-items:center;gap:7px;width:100%;padding:6px var(--sb2-pad-x);border-radius:var(--sb2-radius);font-size:13px;color:var(--_txt);text-align:left;border:none;background:none;cursor:pointer;font-family:inherit}
+.sb2-session-item:hover{background:var(--_hover)}
+.sb2-session-item.is-active{background:var(--_active);color:var(--_txt-strong)}
+.sb2-session-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb2-session-meta{flex:none;font-size:10.5px;color:var(--_muted)}
+.sb2-session-del{opacity:0;width:20px;height:20px;border:none;background:none;border-radius:5px;display:none;align-items:center;justify-content:center;flex:none;color:var(--_muted);cursor:pointer;padding:0}
+.sb2-session-item:hover .sb2-session-del,.sb2-session-item:focus-within .sb2-session-del{opacity:1;display:inline-flex}
+.sb2-session-del:hover{background:var(--del-hover,rgba(0,0,0,.08));color:var(--danger,#b3261e)}
+.sb2-session-del svg{width:11px;height:11px}
+
+/* ---------- empty states ---------- */
+.sb2-empty{padding:10px var(--sb2-pad-x);font-size:12.5px;line-height:1.5;color:var(--_muted);border:1px dashed var(--_line);border-radius:var(--sb2-radius);margin:2px 0 4px}
+.sb2-empty b{display:block;font-weight:560;color:var(--_txt);font-size:13px;margin-bottom:2px}
+.sb2-empty button{margin-top:6px;font:inherit;font-size:12px;font-weight:520;color:var(--_clay);border:none;background:none;cursor:pointer;padding:0}
+.sb2-empty button:hover{text-decoration:underline}
+
+/* ---------- expand affordance (shown only when collapsed via legacy #app) ---------- */
+.sb2-expand-fab{display:none}
+.app.sidebar-collapsed .sb2-expand-fab{display:inline-flex}
+
+@media (prefers-reduced-motion:reduce){.sidebar-v2-root{transition:none}}
+@media (max-width:560px){.sidebar-v2-root{--sb2-w:208px}}

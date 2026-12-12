@@ -1,0 +1,221 @@
+/* ============================================================
+   beauty-theme.css — research-driven polish layer (loaded LAST)
+   Principles applied (see evaluation report):
+   - Processing fluency (Reber, Schwarz & Winkielman, 2004): clear
+     figure-ground contrast, consistent spacing/radius rhythm, predictable
+     alignment — fluent processing feels pleasurable and trustworthy.
+   - Aesthetic-usability effect (Tractinsky, Katz & Ikar, 2000): perceived
+     beauty raises perceived usability and patience — polish the surfaces
+     people look at longest (prompt box, messages, diffs, toggles).
+   - Curved-contour preference (Bar & Neta, 2006; Bar & Neta, 2007):
+     people prefer curved over sharp contours — generous radii everywhere.
+   - First-impression coherence: one warm clay-to-rose gradient accent used
+     sparingly and consistently (focus, primary actions, active toggles).
+   - Legibility: WCAG-style contrast for secondary text, 1.6+ line-height.
+   All animation is transform/opacity only and disabled under
+   prefers-reduced-motion. No layout structure changes.
+   ============================================================ */
+
+:root {
+  --beauty-clay: #e07a52;
+  --beauty-amber: #f2a65a;
+  --beauty-rose: #e5638c;
+  --beauty-grad: linear-gradient(120deg, #e07a52 0%, #d9552c 52%, #e5638c 115%);
+  --beauty-grad-soft: linear-gradient(120deg, rgba(224,122,82,.20), rgba(229,99,140,.16));
+  --beauty-glow: 0 0 0 3px rgba(224,122,82,.20), 0 16px 42px rgba(0,0,0,.22);
+  --beauty-shadow: 0 12px 34px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.07);
+  --beauty-r-card: 16px;
+  --beauty-r-panel: 20px;
+}
+
+/* ---------- ambient backdrop (fluency: calm, coherent field) ---------- */
+body.mode-chat .main,
+body.mode-chat .scroll {
+  background-image:
+    radial-gradient(920px 520px at 12% -12%, rgba(224,122,82,.11), transparent 62%),
+    radial-gradient(820px 520px at 92% 112%, rgba(56,189,248,.09), transparent 62%);
+}
+#codeRoot .ws-left { background-image: linear-gradient(180deg, rgba(224,122,82,.05), transparent 260px); }
+#codeRoot .ws-center { background-image: radial-gradient(760px 420px at 85% -10%, rgba(56,189,248,.06), transparent 60%); }
+
+/* gradient hairline under the global nav (single consistent accent) */
+.gnav { background-image: linear-gradient(90deg, transparent, rgba(224,122,82,.55) 30%, rgba(229,99,140,.45) 70%, transparent);
+         background-size: 100% 2px; background-position: bottom; background-repeat: no-repeat; }
+
+/* ---------- glass prompt boxes (the surface users look at longest) ---------- */
+body .composer,
+#codeRoot .agent-box {
+  border-radius: var(--beauty-r-panel);
+  background: color-mix(in srgb, var(--v2-surface-overlay) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow: var(--beauty-shadow);
+  transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease;
+}
+body .composer:focus-within,
+#codeRoot .agent-box:focus-within {
+  border-color: rgba(224,122,82,.65);
+  box-shadow: var(--beauty-glow);
+}
+
+/* ---------- primary actions: gradient, lift, press (micro-reward) ---------- */
+.send-btn, .agent-send, .cv2-send {
+  background: var(--beauty-grad) !important;
+  background-size: 180% 180%;
+  box-shadow: 0 6px 18px rgba(217,85,44,.38);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease, background-position .4s ease;
+}
+.send-btn:hover:not(:disabled), .agent-send:hover, .cv2-send:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  background-position: 90% 50%;
+  box-shadow: 0 10px 24px rgba(217,85,44,.45);
+}
+.send-btn:active:not(:disabled), .agent-send:active, .cv2-send:active { transform: scale(.96); }
+.send-btn:disabled, .cv2-send:disabled { background: var(--v2-fill-selected, #d8d3c8) !important; box-shadow: none; }
+
+.new-chat-btn { border-radius: 12px; transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
+.new-chat-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,.14); }
+
+/* ---------- Code/Preview segmented toggle (pill, gradient active) ---------- */
+.cv-viewtoggle { border-radius: 999px; padding: 2px; gap: 2px;
+  background: color-mix(in srgb, var(--v2-surface-overlay) 80%, transparent);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.12); }
+.cv-viewtoggle .cv-viewbtn { border-radius: 999px; padding: 3px 14px; height: 26px;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease; }
+.cv-viewtoggle .cv-viewbtn.on { background: var(--beauty-grad); color: #fff; box-shadow: 0 4px 14px rgba(217,85,44,.40); }
+
+/* ---------- cards & diffs: soft curvature + lift (Bar & Neta) ---------- */
+.diff-card, .act-card { border-radius: var(--beauty-r-card); box-shadow: 0 8px 24px rgba(0,0,0,.13);
+  transition: transform .18s ease, box-shadow .18s ease; }
+.diff-card:hover, .act-card:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(0,0,0,.18); }
+.bubble-user { border-radius: 20px; box-shadow: 0 6px 18px rgba(0,0,0,.10); line-height: 1.62; }
+
+/* ---------- explorer & tabs: gentle motion, rounded selection ---------- */
+.tn-row { border-radius: 9px; transition: background .15s ease, transform .15s ease; }
+.tn-row:hover { transform: translateX(2px); }
+.ws-tab { border-radius: 10px 10px 0 0; transition: background .15s ease, color .15s ease; }
+.ws-tab.active { background: color-mix(in srgb, var(--v2-accent, #d97757) 12%, transparent); }
+.ebtn { border-radius: 9px; transition: background .15s ease, color .15s ease, transform .12s ease; }
+.ebtn:active { transform: scale(.97); }
+
+/* ---------- welcome headings: gradient wordmark moment ---------- */
+#codeRoot .agent-empty > b:first-child {
+  font-size: 30px; letter-spacing: -.01em;
+  background: var(--beauty-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cc6-welcome .wl-title {
+  background: var(--beauty-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- scrollbars: thin, rounded, warm ---------- */
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(224,122,82,.38); border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(224,122,82,.62); background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Gemini-style Preview: canvas replaces the editor area at full width ---------- */
+#codeRoot.cv-preview-mode .ws-center { display: none !important; }
+#codeRoot.cv-preview-mode .ws-canvas { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; }
+#codeRoot.cv-preview-mode #wsResizeC { display: none !important; }
+#codeRoot.cv-preview-mode .canvas-stage { flex: 1; }
+#codeRoot.cv-preview-mode .canvas-stage.dev-desktop .preview-frame { width: 100%; }
+
+
+/* ---------- Code session history panel ---------- */
+#codeSessionPanel {
+  position: absolute; right: 12px; bottom: 150px; width: 340px; max-width: 92vw; max-height: 52%;
+  overflow-y: auto; z-index: 60; border-radius: 16px; padding: 6px;
+  border: 1px solid var(--v2-border-subtle, rgba(255,255,255,.14));
+  background: color-mix(in srgb, var(--v2-surface-overlay) 92%, transparent);
+  backdrop-filter: blur(16px); box-shadow: 0 18px 44px rgba(0,0,0,.35);
+}
+#codeSessionPanel[hidden] { display: none; }
+.csess-item { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 10px; cursor: pointer; position: relative; }
+.csess-item:hover { background: rgba(224,122,82,.10); }
+.csess-item.active { background: rgba(224,122,82,.16); box-shadow: inset 0 0 0 1px rgba(224,122,82,.45); }
+.csess-t { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 24px; }
+.csess-meta { font-size: 11px; color: var(--v2-text-muted, #9c9688); }
+.csess-del { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 7px; border: 0; background: transparent; color: inherit; opacity: .6; cursor: pointer; }
+.csess-del:hover { opacity: 1; background: rgba(248,113,113,.18); }
+.csess-empty { padding: 12px; font-size: 12.5px; opacity: .75; line-height: 1.5; }
+.agent-msg { overflow-wrap: anywhere; text-wrap: pretty; }
+
+/* ---------- Code landing: welcome + prompt only until first prompt / </> Code ---------- */
+#codeRoot.code-landing .ws-left,
+#codeRoot.code-landing .ws-center,
+#codeRoot.code-landing .ws-canvas,
+#codeRoot.code-landing .ws-resize,
+#codeRoot.code-landing .ws-resize-h { display: none !important; }
+#codeRoot.code-landing .ws-right { flex: 1 1 auto !important; width: auto !important; min-width: 0; border-left: none; }
+#codeRoot.code-landing .agent-feed { padding-top: 5vh; }
+#codeRoot:not(.code-landing) #agentCodeBtn { display: none; }
+
+/* ---------- focus visibility (fluency + accessibility) ---------- */
+:focus-visible { outline: 2px solid rgba(224,122,82,.60); outline-offset: 1px; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
+}
+
+/* ============================================================
+   TRUE BLACK dark theme (OLED): every surface is #000.
+   Elevation is carried by hairline borders + shadows only —
+   no warm/cool charcoal tints anywhere.
+   ============================================================ */
+:root[data-theme="dark"] {
+  --v2-bg: #000; --v2-surface-base: #000; --v2-surface-sidebar: #000;
+  --v2-surface-raised: #000; --v2-surface-overlay: #000; --v2-surface-popover: #000;
+  --v2-code-bg: #000; --v2-tool-body-bg: #000;
+  --v2-primary-fg: #000; --v2-toast-fg: #000;
+  --bg: #000; --surface-0: #000; --surface-1: #000; --surface-2: #000;
+  --surface-sidebar: #000; --surface-popover: #000;
+  --cc-bg: #000; --cc-bg-2: #000; --cc-panel: #000; --cc-panel-2: #000;
+  --cc6-bg: #000;
+  --v2-border-subtle: rgba(255,255,255,.12);
+  --v2-border: rgba(255,255,255,.17);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --v2-bg: #000; --v2-surface-base: #000; --v2-surface-sidebar: #000;
+    --v2-surface-raised: #000; --v2-surface-overlay: #000; --v2-surface-popover: #000;
+    --v2-code-bg: #000; --v2-tool-body-bg: #000;
+    --v2-primary-fg: #000; --v2-toast-fg: #000;
+    --bg: #000; --surface-0: #000; --surface-1: #000; --surface-2: #000;
+    --surface-sidebar: #000; --surface-popover: #000;
+    --cc-bg: #000; --cc-bg-2: #000; --cc-panel: #000; --cc-panel-2: #000;
+    --cc6-bg: #000;
+    --v2-border-subtle: rgba(255,255,255,.12);
+    --v2-border: rgba(255,255,255,.17);
+  }
+}
+/* --cc-* are defined ON #codeRoot in claude-code.css (ID specificity beats :root),
+   so the true-black overrides must be scoped to #codeRoot itself. */
+:root[data-theme="dark"] #codeRoot {
+  --cc-bg: #000; --cc-bg-2: #000; --cc-panel: #000; --cc-panel-2: #000; --cc6-bg: #000;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #codeRoot {
+    --cc-bg: #000; --cc-bg-2: #000; --cc-panel: #000; --cc-panel-2: #000; --cc6-bg: #000;
+  }
+}
+/* hard-coded warm blacks in claude-code.css (term-out / agent-box / canvas-stage) */
+:root[data-theme="dark"] #codeRoot .term-out,
+:root[data-theme="dark"] #codeRoot .canvas-stage,
+:root[data-theme="dark"] #codeRoot .agent-box { background: #000; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #codeRoot .term-out,
+  :root:not([data-theme="light"]) #codeRoot .canvas-stage,
+  :root:not([data-theme="light"]) #codeRoot .agent-box { background: #000; }
+}
+/* kill warm-tint gradient washes in dark: flat #000 canvases */
+:root[data-theme="dark"] #codeRoot,
+:root[data-theme="dark"] body.mode-chat .main,
+:root[data-theme="dark"] body.mode-chat .scroll { background-image: none; }
+:root[data-theme="dark"] #codeRoot { background-color: #000; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #codeRoot,
+  :root:not([data-theme="light"]) body.mode-chat .main,
+  :root:not([data-theme="light"]) body.mode-chat .scroll { background-image: none; }
+  :root:not([data-theme="light"]) #codeRoot { background-color: #000; }
+}

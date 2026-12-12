@@ -1,0 +1,114 @@
+/* gaps-v2.css — visual layer for the completeness pass:
+   code-block copy heads, in-chat find, queue chip, token pill,
+   archive controls, git panel, diff badges, checkpoints, settings fields.
+   Loaded last so it layers cleanly over styles.css / theme css. */
+:root{
+  --gap-clay:#d97757;
+  --gap-clay-soft:rgba(217,119,87,.14);
+  --gap-line:rgba(130,120,105,.28);
+  --gap-muted:#8a8378;
+  --gap-green:#2e9e5b;
+  --gap-green-soft:rgba(46,158,91,.14);
+  --gap-amber:#f2c94c;
+}
+
+/* ---------- code blocks with header + copy ---------- */
+.codeblock{border:1px solid var(--gap-line);border-radius:12px;overflow:hidden;margin:.65em 0;background:rgba(130,120,105,.07)}
+.codeblock-head{display:flex;align-items:center;justify-content:space-between;padding:5px 8px 5px 12px;background:var(--gap-clay-soft);border-bottom:1px solid var(--gap-line)}
+.codeblock-lang{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gap-muted)}
+.codecopy-btn{border:1px solid var(--gap-line);background:transparent;color:inherit;font:inherit;font-size:11.5px;font-weight:600;padding:3px 12px;border-radius:999px;cursor:pointer;transition:all .15s ease}
+.codecopy-btn:hover{background:var(--gap-clay);border-color:var(--gap-clay);color:#fff}
+.codecopy-btn:active{transform:scale(.96)}
+.codeblock pre{margin:0;border:0;border-radius:0}
+
+/* ---------- in-conversation find bar ---------- */
+.chat-findbar{position:sticky;top:10px;z-index:60;display:flex;align-items:center;gap:6px;width:fit-content;max-width:92%;margin:10px auto 0;padding:6px 8px 6px 14px;border-radius:999px;border:1px solid var(--gap-line);background:rgba(255,255,255,.92);box-shadow:0 10px 30px rgba(30,25,18,.16);backdrop-filter:blur(8px)}
+:root[data-theme="dark"] .chat-findbar{background:rgba(38,36,32,.94)}
+.chat-findbar[hidden]{display:none!important}
+.chat-find-input{border:0;outline:none;background:transparent;font:inherit;font-size:13.5px;min-width:190px;color:inherit;padding:4px 2px}
+.chat-find-count{font-size:11.5px;color:var(--gap-muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.chat-find-btn{width:28px;height:28px;border-radius:50%;border:1px solid transparent;background:transparent;color:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s ease}
+.chat-find-btn:hover{background:var(--gap-clay-soft);border-color:var(--gap-line)}
+mark.chat-find-hl{background:var(--gap-amber);color:#201a10;border-radius:3px;padding:0 1px}
+mark.chat-find-hl.on{background:#ff9d45;outline:2px solid var(--gap-clay);outline-offset:1px}
+
+/* ---------- queued messages chip ---------- */
+.queue-chip{display:inline-flex;align-items:center;gap:8px;margin-top:7px;padding:4px 6px 4px 12px;border-radius:999px;background:var(--gap-clay-soft);border:1px dashed rgba(217,119,87,.55);font-size:12px;font-weight:600}
+.queue-chip-clear{border:0;border-radius:999px;background:transparent;color:var(--gap-clay);font:inherit;font-size:11.5px;font-weight:700;padding:2px 8px;cursor:pointer}
+.queue-chip-clear:hover{background:var(--gap-clay);color:#fff}
+
+/* ---------- token usage pill ---------- */
+.token-pill{display:inline-flex;align-items:center;margin-left:10px;padding:2px 9px;border-radius:999px;border:1px solid var(--gap-line);font-size:11px;font-weight:600;color:var(--gap-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- archive chats ---------- */
+.conv-archive-btn{opacity:.5;margin-left:6px;font-size:12px;cursor:pointer;transition:opacity .15s ease}
+.conv-item:hover .conv-archive-btn{opacity:1}
+.conv-archive-btn:hover{opacity:1;transform:scale(1.15)}
+.conv-item.archived{opacity:.55}
+.show-archived-btn{display:block;width:calc(100% - 20px);margin:8px 10px 2px;padding:6px 10px;border:1px dashed var(--gap-line);border-radius:999px;background:transparent;color:var(--gap-muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s ease}
+.show-archived-btn:hover{border-color:var(--gap-clay);color:var(--gap-clay)}
+.show-archived-btn.active{background:var(--gap-clay-soft);border-color:var(--gap-clay);border-style:solid;color:var(--gap-clay)}
+
+/* ---------- diff cards: auto-applied badge ---------- */
+.diff-actions{display:flex;align-items:center;gap:10px;padding:7px 12px;border-top:1px dashed var(--gap-line)}
+.diff-auto{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;background:var(--gap-green-soft);color:var(--gap-green);font-size:11.5px;font-weight:700;white-space:nowrap}
+.diff-actions .diff-done{font-size:11.5px;color:var(--gap-muted)}
+
+/* ---------- git panel ---------- */
+#codeGitBtn.git-open{background:var(--gap-clay-soft);border-color:var(--gap-clay);color:var(--gap-clay)}
+#wsGitPanel.ws-dockbody{height:auto!important;max-height:46vh;border-top:1px solid var(--gap-line);background:rgba(130,120,105,.05)}
+.git-panel{padding:10px 12px;overflow:auto;font-size:13px}
+.git-panel .ws-empty{padding:14px 6px}
+.git-file-row{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:9px}
+.git-file-row:hover{background:rgba(130,120,105,.10)}
+.git-file-row>.fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+.git-file-row>span:first-child{min-width:24px;text-align:center;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;color:var(--gap-clay)}
+.git-commit-input{flex:1;min-width:120px;padding:7px 11px;border-radius:9px;border:1px solid var(--gap-line);background:transparent;color:inherit;font:inherit;font-size:13px;outline:none}
+.git-commit-input:focus{border-color:var(--gap-clay)}
+.git-log-row{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--gap-muted);padding:2.5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.git-diff-view{background:#16140f;color:#ece5d8;border-radius:12px;padding:12px;margin-top:10px;overflow:auto;max-height:320px;font-size:11.5px;line-height:1.55;white-space:pre}
+.git-diff-view[hidden]{display:none}
+
+/* ---------- checkpoints ---------- */
+.checkpoint-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;margin-bottom:9px;border:1px solid var(--gap-line);border-radius:14px;background:rgba(130,120,105,.06)}
+.checkpoint-row:hover{border-color:rgba(217,119,87,.6)}
+
+/* ---------- swarm: per-agent model labels ---------- */
+.swarm-nodemodel{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.4;color:var(--v2-text-link);overflow-wrap:anywhere;margin-top:2px}
+#inspModel{font-size:12px}
+
+/* ---------- panels (MCP actions) ---------- */
+.mcp-action-btn{margin-left:6px}
+
+/* ---------- settings: custom instructions textarea ---------- */
+#svCustom{width:100%;min-height:66px;resize:vertical;padding:9px 11px;border-radius:11px;border:1px solid var(--gap-line);background:transparent;color:inherit;font:inherit;font-size:13px;line-height:1.5;outline:none}
+#svCustom:focus{border-color:var(--gap-clay)}
+
+/* ---------- Code landing: centered hero (glow + greeting + centered prompt) ----------
+   Only while #codeRoot.code-landing (fresh Code session, before the first
+   prompt / before </> Code opens the editor workspace). Once a session
+   starts the class is removed and the terminal layout returns unchanged. */
+body.mode-code #codeRoot.code-landing::before{
+  content:"";position:absolute;left:50%;top:-190px;width:880px;height:440px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center, rgba(224,122,82,.42), rgba(217,119,87,.18) 46%, transparent 70%);
+  pointer-events:none;z-index:0;
+}
+body.mode-code #codeRoot.code-landing .ws-right{justify-content:center;position:relative;z-index:1}
+body.mode-code #codeRoot.code-landing .agent-feed{
+  flex:0 1 auto!important;width:min(760px,92%)!important;margin:0 auto!important;
+  overflow:visible!important;padding:0!important;text-align:center;
+}
+body.mode-code #codeRoot.code-landing .agent-input{
+  flex:none;width:min(720px,92%)!important;margin:16px auto 0!important;padding:0!important;background:transparent!important;
+}
+body.mode-code #codeRoot.code-landing .agent-empty{text-align:center!important;padding:0!important;max-width:none!important}
+body.mode-code #codeRoot.code-landing .cc6-welcome{
+  flex-direction:column;align-items:center;text-align:center;
+  border:none!important;background:transparent!important;padding:0;margin:0 auto 6px;max-width:640px;
+}
+body.mode-code #codeRoot.code-landing .wl-title{font-size:34px!important;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+body.mode-code #codeRoot.code-landing .wl-sub{font-size:14px;font-weight:600}
+body.mode-code #codeRoot.code-landing .wl-meta{font-size:12.5px}
+body.mode-code #codeRoot.code-landing .cc6-tips{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+body.mode-code #codeRoot.code-landing .cc6-tips .tip{justify-content:center;text-align:center}
+body.mode-code #codeRoot.code-landing .cc6-howto{max-width:560px;margin:14px auto 0;text-align:center}

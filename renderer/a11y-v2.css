@@ -1,0 +1,201 @@
+/* ============================================================
+   a11y-v2.css - accessibility overlay for Jcode desktop (Agent 9)
+   Load AFTER styles.css (and stage.css) in index.html, e.g.:
+     <link rel="stylesheet" href="a11y-v2.css">
+   This file only ADDS overrides. It does not modify styles.css.
+   Covers: visible focus (:focus-visible), contrast-safe token
+   overrides, prefers-reduced-motion, touch targets, forced-colors
+   (Windows High Contrast), and hover-only controls made reachable
+   by keyboard / focus-within.
+   ============================================================ */
+
+/* ---------- 1. Contrast-safe variable overrides ---------- */
+/* --text-400 (#878787 on #fffdf8 ~3.5:1, on #f5f4ed ~3.2:1) fails
+   WCAG AA 4.5:1 for normal text. It is used for hints, timestamps,
+   placeholders, .logo-sub, .side-label, .menu-sub, composer-foot,
+   .field .hint. Darken in light theme; lighten in dark theme
+   (#8a8578 on #1f1f1e ~4.1:1, still short). --text-500 (#6b6b6b,
+   ~5.4:1 on white) is borderline on surface-sidebar, nudge it too.
+   Also strengthen --focus-ring: an 18% alpha clay wash is not a
+   discernible focus indicator on its own. */
+:root{
+  --text-400:#6f6a5f;            /* ~5.0:1 on #faf9f5, 4.6:1 on #fffdf8 */
+  --text-500:#5f5c52;            /* bump margins on tinted surfaces */
+  --focus-ring:rgba(186,91,60,.45);
+  --focus-ring-strong:#ba5b3c;   /* solid, for outline-based indicators */
+  --a11y-focus-width:2px;
+  --a11y-focus-offset:2px;
+}
+:root[data-theme="dark"]{
+  --text-400:#b0aa9c;            /* ~7:1 on #1f1f1e */
+  --text-500:#aba597;
+  --focus-ring:rgba(217,119,87,.55);
+  --focus-ring-strong:#e8845f;
+}
+/* Placeholders are text too - keep them at AA, not decorative. */
+.composer textarea::placeholder,
+.field input::placeholder{color:var(--text-400);opacity:1}
+
+/* clay #d97757 text/icons on white is ~3.0:1 - fine for large/graphic
+   (>=3:1) but not small text. clay-emph #ba5b3c is ~4.0:1. Where clay
+   is the ONLY carrier of small text (.row-title .retry links) push
+   to emph/darker; buttons with white-on-clay text stay as-is only
+   because 15px/600 is borderline large - see audit doc. */
+.row-title .retry{color:var(--clay-emph)}
+:root[data-theme="dark"] .row-title .retry{color:#f0997a}
+
+/* ---------- 2. Focus-visible (never remove, never mouse-only) ---------- */
+/* Global: keyboard focus gets a real outline + offset ring everywhere,
+   including elements styles.css sets outline:none on. */
+:focus{outline:none}
+:focus-visible{
+  outline:var(--a11y-focus-width) solid var(--focus-ring-strong);
+  outline-offset:var(--a11y-focus-offset);
+  box-shadow:0 0 0 calc(var(--a11y-focus-offset) + 2px) var(--focus-ring);
+  border-radius:6px;
+}
+/* Text fields: keep the soft ring AND a visible border/outline. */
+.field input:focus-visible,
+.field select:focus-visible,
+.composer textarea:focus-visible{
+  outline:var(--a11y-focus-width) solid var(--focus-ring-strong);
+  outline-offset:0;
+  border-color:var(--clay-emph);
+  box-shadow:0 0 0 3px var(--focus-ring);
+}
+.composer textarea:focus-visible{border-radius:0;box-shadow:none}
+/* Container-level focus so the composer reads as a unit. */
+.composer:focus-within{
+  border-color:var(--clay-emph);
+  box-shadow:0 0 0 3px var(--focus-ring),var(--shadow-md);
+  outline:var(--a11y-focus-width) solid transparent;
+}
+/* Buttons that are usually mouse-driven get the same treatment. */
+button:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible,
+a:focus-visible{outline-offset:var(--a11y-focus-offset)}
+/* Active menu/slash item is NOT focus - keep it visually distinct
+   from :focus-visible so keyboard position is never ambiguous. */
+.menu-item:focus-visible,.slash-pop .menu-item:focus-visible{outline-offset:-2px}
+/* Canvas stage has no DOM focus target today; when root makes agent
+   nodes focusable buttons inside #stageWrap, this keeps them visible. */
+#stageWrap :focus-visible{outline-offset:1px}
+
+/* Windows High Contrast / forced-colors: stop the browser washing
+   our custom ring out; rely on the system Highlight colour. */
+@media (forced-colors:active){
+  :focus-visible{
+    outline:2px solid Highlight!important;
+    outline-offset:2px;
+    box-shadow:none!important;
+    forced-color-adjust:auto;
+  }
+  .composer:focus-within{outline-color:Highlight}
+  .nav-item.active,.conv-item.active,.menu-item:hover,
+  .slash-pop .menu-item.active{background:Highlight;color:HighlightText}
+  .status-dot,.dot-ok{background:CanvasText}
+}
+
+/* ---------- 3. Hover-only controls: reachable by keyboard ---------- */
+/* .conv-item .del is display:none until :hover (styles.css:109-110)
+   and .msg-actions is opacity:0 until .row:hover (:203-204).
+   Keyboard users can never reach them. Reveal on focus-within too,
+   and never use display:none for a focusable element's only state. */
+.conv-item .del{display:none}
+.conv-item:hover .del,
+.conv-item:focus-within .del{display:flex;opacity:1}
+.conv-item:focus-within{background:var(--fill-ghost-hover)}
+.msg-actions{opacity:0}
+.row:hover .msg-actions,
+.row:focus-within .msg-actions,
+.msg-actions.always{opacity:1}
+/* Keep them visible when any child has focus (defensive vs. :focus-within
+   support quirks with dynamically re-rendered rows). */
+.msg-actions:focus-within{opacity:1}
+
+/* ---------- 4. Touch / pointer targets (WCAG 2.5.8 AA = 24px min,
+   2.5.5 AAA / platform HIG = 44px preferred) ---------- */
+/* Base (fine pointer) floor: bring sub-24px controls up to 24px
+   without changing the visual design language. */
+.icon-btn,.cbar-btn{min-width:24px;min-height:24px}
+.act-btn{min-height:24px;min-width:24px;padding:0 8px}
+.conv-item .del{width:24px;height:24px}
+.win-btn{min-width:24px;min-height:24px}
+.side-label button{min-width:24px;min-height:24px}
+/* Coarse pointers (touch/trackpad-as-touch): full 44px targets. */
+@media (pointer:coarse){
+  .icon-btn{width:44px;height:44px}
+  .win-btn{width:44px;height:44px}
+  .cbar-btn{min-height:44px;padding:0 14px}
+  .send-btn{width:44px;height:44px}
+  .voice-btn{width:44px;height:44px}
+  .nav-item,.new-chat-btn,.menu-item{min-height:44px}
+  .conv-item{min-height:44px}
+  .conv-item .del{width:44px;height:44px}
+  .act-btn{min-height:44px;min-width:44px}
+  .btn{min-height:44px}
+  .pill-btn{min-height:44px}
+  .stool{min-height:44px}
+  .check-row input{width:22px;height:22px}
+  .field input[type=text],.field select{min-height:44px}
+  /* hover-reveal affordances are meaningless on touch: show always */
+  .conv-item .del{display:flex;opacity:1}
+  .msg-actions{opacity:1}
+}
+
+/* ---------- 5. Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  /* spinners/pulse/typing/chevron/popIn all collapse to static state;
+     keep a non-motion status cue (text) - root must not rely on
+     animation alone to convey "working" (see aria checklist). */
+  .spin{animation:none;border-top-color:var(--clay)}
+  .typing i{animation:none;opacity:.6}
+  .voice-btn.recording{animation:none;box-shadow:0 0 0 3px var(--focus-ring)}
+  .sidebar{transition:none}
+  .sugg:hover{transform:none}
+  .send-btn:not(:disabled):active{transform:none}
+  .conv-item,.nav-item{transition:none}
+}
+/* Respect an explicit app-level opt-out too, if root adds
+   data-reduced-motion="true" on <html> from Settings. */
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+}
+
+/* ---------- 6. Motion/entrance safety + scrolling ---------- */
+.scroll,.conv-list,.tool-body,[tabindex]{scrollbar-gutter:stable}
+/* Focus must never be scrolled under the composer/topbar. */
+.scroll{scroll-padding-top:64px;scroll-padding-bottom:120px}
+:focus-visible{scroll-margin-top:72px;scroll-margin-bottom:128px}
+
+/* ---------- 7. Text sizing floor ---------- */
+/* Several 11-11.5px labels (--text-400 on tinted bg) sit below
+   comfortable reading size and fail if zoomed. Keep visual design
+   but give screen-magnifier/200% zoom room: no fixed-height text
+   containers may clip. Composer foot + hints wrap, never truncate. */
+.composer-foot,.field .hint,.menu-sub{overflow-wrap:anywhere}
+.logo-sub,.side-label{letter-spacing:.04em}
+
+/* ---------- 8. Skip link (root must add the anchor in HTML) ---------- */
+/* Styles ready for: <a class="skip-link" href="#composerInput">Skip to composer</a>
+   placed as first child of <body>. Hidden until focused. */
+.skip-link{
+  position:fixed;top:-48px;left:12px;z-index:1000;
+  background:var(--primary-bg);color:var(--primary-fg);
+  padding:10px 16px;border-radius:0 0 10px 10px;
+  font-size:14px;font-weight:600;text-decoration:none;
+  transition:top .15s ease;
+}
+.skip-link:focus-visible{top:0;outline-offset:0}

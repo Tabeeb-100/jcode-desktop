@@ -1,0 +1,51 @@
+/* modernize-v2.css - root integration polish.
+   Loaded last. Fixes conflicts between legacy styles and the v2 layers:
+   collapsed rail must not margin-hide, legacy sidebar rows yield to the
+   v2 nav mirror, and the stage defaults to hidden until first live event. */
+.v2-shell.sidebar-collapsed .sidebar { margin-left: 0; }
+body.sb2-on .sidebar > #newChatBtn,
+body.sb2-on .sidebar > #navChats,
+body.sb2-on .sidebar > #navProjects,
+body.sb2-on .sidebar > #navTerminal,
+body.sb2-on .sidebar > .side-label,
+body.sb2-on .sidebar > #convList { display: none; }
+body.sb2-on .sidebar .sb2-root-inner { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.cap-launcher { width: min(680px, 92vw); }
+.cap-row { width: 100%; text-align: left; }
+.cap-ico { flex: 0 0 22px; text-align: center; font-size: 14px; }
+.stool-v2 { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-line, #ddd6c8); background: var(--v2-clay-500, #d97757); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.stool-v2:hover { background: var(--v2-clay-600, #c6613f); }
+/* Modernize pass: v2 sidebar replaces legacy rows when mounted.
+   (body.sb2-on was never set by any script, so legacy rows duplicated nav.) */
+.sidebar > .sb2-root-inner { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.sidebar:has(> .sb2-root-inner) > #newChatBtn,
+.sidebar:has(> .sb2-root-inner) > #capabilitiesBtn,
+.sidebar:has(> .sb2-root-inner) > #panelsBtn,
+.sidebar:has(> .sb2-root-inner) > #todosBtn,
+.sidebar:has(> .sb2-root-inner) > #navChats,
+.sidebar:has(> .sb2-root-inner) > #navProjects,
+.sidebar:has(> .sb2-root-inner) > #navTerminal,
+.sidebar:has(> .sb2-root-inner) > .side-label,
+.sidebar:has(> .sb2-root-inner) > #convList { display: none; }
+/* A11y contrast wins over token alias: --text-400 must stay AA-safe.
+   tokens-v2.css re-aliases it to --v2-text-faint (#878787, ~3.5:1). */
+:root { --text-400: #6f6a5f; --text-500: #5f5c52; }
+:root[data-theme="dark"] { --text-400: #b0aa9c; --text-500: #aba597; }
+/* Neat scrollbars + selection (loaded last, wins ties) */
+::selection { background: var(--v2-accent-ring, rgba(217,119,87,.35)); }
+.scroll, .conv-list, .sb2-scroll, .cap-palette-list, .pv2-modal-body { scrollbar-gutter: stable; }
+/* Attachments: paste/drop/pick chips + message thumbnails */
+.att-strip{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0}
+.att-strip[hidden]{display:none}
+.att-chip{display:inline-flex;align-items:center;gap:6px;max-width:260px;padding:3px 6px 3px 3px;border:1px solid var(--border-line,#ddd6c8);border-radius:999px;background:var(--fill-card,rgba(0,0,0,.03));font-size:12px;color:var(--text-700,#444)}
+.att-thumb{width:26px;height:26px;object-fit:cover;border-radius:50%;background:#0002}
+.att-kind{font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:var(--v2-accent,#d97757);color:#fff}
+.att-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.att-size{color:var(--text-400,#888);font-size:11px;white-space:nowrap}
+.att-x{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:var(--text-500,#777);font-size:13px;line-height:1}
+.att-x:hover{background:var(--fill-ghost-hover,rgba(0,0,0,.07));color:var(--danger,#b3261e)}
+.composer.drag-over{border-color:var(--v2-accent,#d97757);box-shadow:0 0 0 3px var(--v2-accent-ring,rgba(217,119,87,.35))}
+.msg-atts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.msg-att-img{max-width:320px;max-height:240px;border-radius:10px;border:1px solid var(--border-line,#ddd6c8);display:block}
+.msg-att-vid{max-width:340px;max-height:220px;border-radius:10px;border:1px solid var(--border-line,#ddd6c8);display:block;background:#000}
+.msg-att-chip{display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid var(--border-line,#ddd6c8);font-size:12px}

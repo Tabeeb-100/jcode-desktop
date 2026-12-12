@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
+<title>Jcode</title>
+<script src="theme-boot.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens-v2.css">
+<link rel="stylesheet" href="layout-v2.css">
+<link rel="stylesheet" href="composer-v2.css">
+<link rel="stylesheet" href="sidebar-v2.css">
+<link rel="stylesheet" href="panels-v2.css">
+<link rel="stylesheet" href="capabilities-v2.css">
+<link rel="stylesheet" href="a11y-v2.css">
+<link rel="stylesheet" href="modernize-v2.css">
+<link rel="stylesheet" href="workspace-v3.css">
+<link rel="stylesheet" href="claudecode-v4.css">
+<link rel="stylesheet" href="claudecode-v6.css">
+<link rel="stylesheet" href="beauty-theme.css">
+<link rel="stylesheet" href="swarm-v7.css">
+<link rel="stylesheet" href="gaps-v2.css">
+</head>
+<body class="mode-chat ws-mtab-code" style="display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden">
+<a class="skip-link" href="#composerInput">Skip to composer</a>
+
+<!-- ================= GLOBAL TOP NAVIGATION ================= -->
+<header class="gnav" id="gnav">
+  <div class="gnav-brand">
+    <img class="gnav-logo" src="logo.png" alt="Jcode">
+    <div><div class="gnav-name">Jcode</div><div class="gnav-sub" id="gnavSub">desktop</div></div>
+  </div>
+  <nav class="mode-switch" aria-label="Mode">
+    <button class="mode-btn active" id="modeChatBtn" title="Chat — conversational AI"></button>
+    <button class="mode-btn" id="modeCodeBtn" title="Code / Work — AI development workspace"></button>
+  </nav>
+  <button class="gnav-proj" id="gnavProj" title="Switch project folder"></button>
+  <div class="gnav-actions">
+    <button class="gnav-search" id="gnavSearch" title="Command palette (Ctrl+K)"></button>
+    <button class="gnav-icon" id="swarmBtn" title="Swarm mode — run multiple agents in parallel on one task"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><circle cx="5" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M10 10 6.5 6.5M14 10l3.5-3.5M10 14l-3.5 3.5M14 14l3.5 3.5"/></svg></button>
+    <button class="gnav-icon" id="gnavTheme" title="Appearance"></button>
+  </div>
+  <div class="gnav-right">
+    <span class="gnav-status" id="gnavStatus" title="Agent connection"><span class="dot"></span><span class="st-txt">checking agent…</span></span>
+    <button class="gnav-icon" id="gnavSettings" title="Settings"></button>
+    <button class="gnav-avatar" id="gnavAvatar" title="Account and settings">J</button>
+    <div class="win-btns" id="gnavWinBtns" style="-webkit-app-region:no-drag"></div>
+  </div>
+</header>
+
+<div class="app v2-shell" id="app">
+  <!-- ================= SIDEBAR (Chat mode) ================= -->
+  <aside class="sidebar">
+    <div class="titlebar-drag"></div>
+    <div class="side-head">
+      <img class="logo-img" src="logo.png" alt="Jcode logo">
+      <div><div class="logo-name">Jcode</div><div class="logo-sub" id="verSub">desktop</div></div>
+      <div class="side-spacer"></div>
+      <button class="icon-btn" id="collapseBtn" title="Collapse sidebar"></button>
+    </div>
+    <button class="new-chat-btn" id="newChatBtn"></button>
+    <div class="side-search" id="convSearchWrap">
+      <span id="convSearchIcon"></span>
+      <input type="text" id="convSearch" placeholder="Search conversations" aria-label="Search conversations">
+    </div>
+    <button class="nav-item" id="capabilitiesBtn" title="All Jcode capabilities (Ctrl+K)"><span>Capabilities</span><span class="sub">Ctrl+K</span></button>
+    <button class="nav-item" id="panelsBtn" title="Panels: Settings, Calendar, Gmail, MCP, Memory, Schedule, Skills"><span>Panels</span></button>
+    <button class="nav-item" id="todosBtn" title="Session todos (/todo)"><span>Todos</span></button>
+    <button class="nav-item" id="navChats"></button>
+    <button class="nav-item" id="navProjects"></button>
+    <button class="nav-item" id="navTerminal" hidden></button>
+    <div class="side-label"><span>Chats</span><button id="clearAllBtn" title="Delete all chats"></button></div>
+    <div class="conv-list" id="convList"></div>
+    <div class="side-foot">
+      <button class="user-row" id="userRow">
+        <div class="avatar" id="avatarEl">J</div>
+        <div style="min-width:0"><div class="n" id="userName">jcode agent</div><div class="s" id="userSub">checking…</div></div>
+        <span class="status-dot" id="statusDot" title="jcode binary status"></span>
+      </button>
+      <button class="nav-item" id="navSettings"></button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN: chat ================= -->
+  <main class="main">
+    <div class="topbar">
+      <button class="icon-btn" id="expandBtn" title="Toggle sidebar"></button>
+      <button class="tb-title" id="titleBtn"><span id="titleText">New chat</span></button>
+      <div class="tb-actions">
+        <button class="stool-v2 primary" id="capabilitiesBtnTop" title="All Jcode capabilities (Ctrl+K)">Capabilities</button>
+        <button class="icon-btn" id="themeBtn" title="Appearance"></button>
+        <button class="icon-btn" id="moreBtn" title="More actions"></button>
+        <div class="win-btns">
+          <button class="win-btn" id="winMin" title="Minimize"></button>
+          <button class="win-btn" id="winMax" title="Maximize"></button>
+          <button class="win-btn close" id="winClose" title="Close"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-split stage-split--full">
+      <section class="chat-col">
+    <div class="scroll" id="scroll">
+      <div class="scroll-inner" id="scrollInner"></div>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="composer" id="composerBox">
+        <div class="att-strip" id="attStrip" hidden></div>
+        <textarea id="composerInput" rows="1" placeholder="Message Jcode… paste images/videos or drop files here"></textarea>
+        <input type="file" id="filePickInput" multiple hidden accept="image/*,video/*,audio/*,.pdf,.txt,.md,.json,.csv,.log,.js,.ts,.tsx,.jsx,.py,.rs,.go,.java,.c,.cpp,.h,.cs,.html,.css,.xml,.yml,.yaml,.toml,.ini,.sh,.ps1,.sql">
+        <div class="composer-bar">
+          <button class="cbar-btn" id="attachFileBtn" title="Attach files or images (or paste / drag into the box)">📎</button>
+          <button class="cbar-btn" id="skillsBarBtn" title="Skills and jcode commands"></button>
+          <button class="cbar-btn" id="attachBtn" title="Working folder"></button>
+          <button class="cbar-btn" id="modelBtn" title="Model / provider"></button>
+          <span class="comp-toggles" id="compToggles"></span>
+          <button class="icon-btn voice-btn" id="micBtn" title="Dictate — speak, text goes in the box"></button>
+          <button class="icon-btn voice-btn" id="liveBtn" title="Live voice conversation (Jarvis)"></button>
+          <button class="send-btn" id="sendBtn" disabled title="Send"></button>
+        </div>
+      </div>
+      <div class="composer-foot" id="composerFoot"></div>
+    </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ================= CODE / WORK WORKSPACE ================= -->
+<div id="codeRoot" aria-label="Code workspace">
+  <div class="ws-mtabs" id="wsMtabs">
+    <button class="ws-mtab" data-mtab="files">Files</button>
+    <button class="ws-mtab active" data-mtab="code">Code</button>
+    <button class="ws-mtab" data-mtab="canvas">Canvas</button>
+    <button class="ws-mtab" data-mtab="agent">Agent</button>
+  </div>
+  <div class="ws-body" id="wsBody">
+    <!-- LEFT: project explorer -->
+    <aside class="ws-left" id="wsLeft">
+      <div class="ws-head">
+        <span class="proj-name" id="wsProjName">Project</span>
+        <button class="ws-ibtn" id="wsNewFile" title="New file"></button>
+        <button class="ws-ibtn" id="wsNewFolder" title="New folder"></button>
+        <button class="ws-ibtn" id="wsRefresh" title="Refresh tree"></button>
+      </div>
+      <div class="ws-search" id="wsSearchWrap"><span id="wsSearchIcon"></span><input type="text" id="wsSearchIn" placeholder="Search in files…" aria-label="Search in files"></div>
+      <div class="ws-tree" id="wsTree"></div>
+      <div class="ws-hits" id="wsHits" hidden></div>
+      <div class="ws-foot">
+        <button id="wsGitBtn" title="Git status">Git status</button>
+        <button id="wsOpenFolder" title="Open a different folder">Open folder</button>
+      </div>
+    </aside>
+    <div class="ws-resize" id="wsResizeL" title="Drag to resize"></div>
+    <!-- CENTER: editor + dock -->
+    <section class="ws-center" id="wsCenter">
+      <div class="ws-tabs" id="wsTabs"></div>
+      <div class="ws-editorbar" id="wsEditorbar"></div>
+      <div class="ws-find" id="wsFind"></div>
+      <div class="ws-edwrap" id="wsEdwrap">
+        <div class="ws-gutter" id="wsGutter"></div>
+        <div class="ws-hl" id="wsHl" aria-hidden="true"></div>
+        <textarea class="ws-code" id="wsCode" spellcheck="false" aria-label="Code editor"></textarea>
+      </div>
+      <div class="ws-status" id="wsStatus"></div>
+      <div class="ws-resize-h" id="wsResizeH" title="Drag to resize dock"></div>
+      <!-- dock -->
+      <div class="ws-dock" id="wsDock">
+        <div class="ws-dockbar">
+          <button class="ws-docktab active" id="dockTermTab"></button>
+          <button class="ws-docktab" id="dockPrevTab"></button>
+          <span class="term-tabs" id="termTabs"></span>
+          <button class="ebtn" id="wsTermNew" title="New terminal session"></button>
+          <button class="ebtn" id="wsTermClear" title="Clear output"></button>
+          <button class="ebtn" id="wsTermStop" title="Stop running process"></button>
+          <button class="ebtn" id="wsDockHide" title="Hide panel"></button>
+        </div>
+        <div class="ws-dockbody" id="termBody">
+          <div class="term-out" id="termOut"></div>
+          <div class="term-line"><span class="prompt" id="termPrompt">&gt;</span><input class="term-in" id="termIn" type="text" autocomplete="off" spellcheck="false" placeholder="Run a command in the project folder… (Enter to run)" aria-label="Terminal command"></div>
+        </div>
+      </div>
+    </section>
+    <div class="ws-resize" id="wsResizeC" title="Drag to resize canvas"></div>
+    <!-- CANVAS: live result preview -->
+    <section class="ws-canvas" id="wsCanvas" aria-label="Canvas preview">
+      <div class="canvas-head">
+        <span class="canvas-ic" id="canvasIc"></span>
+        <span class="canvas-ttl">Canvas</span>
+        <span class="canvas-state" id="canvasState" title="Preview server state">not running</span>
+        <span style="flex:1"></span>
+        <span class="cv-viewtoggle" role="group" aria-label="Code or preview" style="margin-right:2px"><button class="ebtn cv-viewbtn" id="cvViewCode2" title="Show code only">&lt;/&gt; Code</button><button class="ebtn cv-viewbtn on" id="cvViewPreview2" title="Show live preview">Preview</button></span>
+        <button class="ebtn" id="cvRefresh" title="Reload preview"></button>
+        <button class="ebtn" id="cvOpen" title="Open preview in browser"></button>
+        <button class="ebtn" id="cvToggle" title="Show / hide canvas"></button>
+      </div>
+      <div class="canvas-bar" id="prevBar"></div>
+      <div class="canvas-stage" id="canvasStage">
+        <div class="preview-empty" id="prevEmpty"></div>
+        <iframe class="preview-frame" id="prevFrame" title="Live preview canvas" hidden sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
+      </div>
+      <div class="canvas-foot" id="canvasFoot"></div>
+    </section>
+    <div class="ws-resize" id="wsResizeR" title="Drag to resize"></div>
+    <!-- RIGHT: AI agent (Claude Code session stream) -->
+    <aside class="ws-right" id="wsRight">
+      <div class="cc-sess" id="ccSess">
+        <div class="cc-sess-line"><span class="cc-sess-star">✳</span><span class="cc-sess-proj" id="ccSessProj">Project</span><span class="cc-sess-sep">·</span><span class="cc-sess-model" id="ccSessModel">auto</span></div>
+        <div class="cc-sess-cwd" id="ccSessCwd" title="Working folder. Click the folder in the top bar to change it."></div>
+      </div>
+      <div class="ws-right-head">
+        <div>
+          <div class="ttl">Agent</div>
+          <div class="sub" id="agentSub">plan · execute · verify</div>
+        </div>
+        <div style="flex:1"></div>
+        <div class="ctx-meter" id="ctxMeter" title="Context used this session (approx.)"><i style="width:0%"></i></div>
+        <button class="ws-ibtn" id="agentUndo" title="Undo last file change made by the agent"></button>
+        <button class="ws-ibtn" id="agentClear" title="Clear task context"></button>
+      </div>
+      <div class="agent-feed" id="agentFeed"></div>
+      <div class="agent-input">
+        <div id="agentCtxChips"></div>
+        <div class="agent-box">
+          <textarea class="agent-ta" id="agentTa" placeholder="Describe the task — the agent can inspect, edit, run and verify…" aria-label="Agent instruction"></textarea>
+          <div class="agent-bar">
+            <button class="ebtn" id="agentAtFile" title="Attach current file as context"></button>
+            <span class="hint" id="agentHint">Enter sends · Shift+Enter newline · Ctrl+K commands</span>
+            <button class="agent-send" id="agentSend" title="Run task"></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="menuRoot"></div>
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+<script src="capabilities-v2.js"></script>
+<script src="app.js"></script>
+<script src="composer-v2.js"></script>
+<script src="sidebar-v2.js"></script>
+<script src="panels-v2.js"></script>
+<script src="capabilities-v2-ui.js"></script>
+<script src="modernize-v2.js"></script>
+<script src="workspace-v3.js"></script>
+<script src="swarm-v7.js"></script>
+<script src="claudecode-v6.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX VELOCITY — 3D Racing</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="game"></div>
+
+<!-- HUD -->
+<div class="hud" id="hud">
+  <div class="race-info">
+    <div class="ri-row"><span class="ri-label">LAP</span><span id="lapVal">1/3</span></div>
+    <div class="ri-row"><span class="ri-label">TIME</span><span id="timeVal">0:00.0</span></div>
+    <div class="ri-row"><span class="ri-label">BEST</span><span id="bestVal">—</span></div>
+    <div class="ri-row"><span class="ri-label">POS</span><span id="posVal">—</span></div>
+  </div>
+  <div class="speedo">
+    <div class="speed-num" id="speedVal">0</div>
+    <div class="speed-unit" id="speedUnit">KM/H</div>
+    <div class="gear" id="gear">N</div>
+  </div>
+  <div class="rpm-wrap"><div id="rpmBar"></div></div>
+  <div class="boost-bar"><div id="boostBar"></div><span class="boost-label">BOOST · SHIFT</span></div>
+  <div id="offroadTag"></div>
+  <canvas id="minimap" width="180" height="180"></canvas>
+</div>
+<div id="msgBox"><div class="msg-title" id="msgTitle"></div><div class="msg-sub" id="msgSub"></div></div>
+
+<!-- Countdown -->
+<div id="countdown"><div class="count-num" id="countNum">3</div></div>
+
+<!-- Main menu -->
+<div id="menu" class="overlay">
+  <div class="menu-panel">
+    <img class="menu-logo" src="assets/logo.png" alt="Apex Velocity logo">
+    <h1 class="game-title">APEX <span>VELOCITY</span></h1>
+    <p class="game-sub">3D Racing &middot; 10-agent swarm build</p>
+    <button class="big-btn primary" id="btnStart">&#9654; START RACE</button>
+    <button class="big-btn" id="btnHow">HOW TO DRIVE</button>
+    <div id="howPanel" class="hidden">
+      <p><b>W / &uarr;</b> accelerate &nbsp; <b>S / &darr;</b> brake &amp; reverse</p>
+      <p><b>A D / &larr; &rarr;</b> steer &nbsp; <b>SPACE</b> handbrake (drift)</p>
+      <p><b>SHIFT</b> boost &nbsp; <b>R</b> reset to track &nbsp; <b>C</b> camera &nbsp; <b>M</b> mute &nbsp; <b>ESC</b> menu</p>
+      <p class="how-tip">Stay on the asphalt — grass slows you down. 3 laps, beat your best time!</p>
+    </div>
+    <p class="menu-foot">Three.js &middot; procedural everything &middot; no assets</p>
+  </div>
+</div>
+
+<!-- Results -->
+<div id="results" class="overlay hidden">
+  <div class="menu-panel">
+    <h2 class="res-title">RACE COMPLETE</h2>
+    <div id="resBody"></div>
+    <button class="big-btn primary" id="btnRestart">&#8635; RACE AGAIN</button>
+    <button class="big-btn" id="btnMenu">MAIN MENU</button>
+  </div>
+</div>
+
+<div id="errBox" class="hidden"></div>
+<script type="module" src="src/main.js"></script>
+<script>
+// headless verify hook: ?autostart=1 clicks Start after load
+if (new URLSearchParams(location.search).get('autostart')) {
+  addEventListener('load', () => setTimeout(() => {
+    const b = document.getElementById('btnStart'); if (b) b.click();
+    // synthesize held throttle for the shot
+    setTimeout(() => { dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW', bubbles: true })); }, 4500);
+  }, 800));
+}
+</script>
+</body>
+</html>

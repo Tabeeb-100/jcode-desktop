@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-*/
+dist-fixed*/
+*.log
+.env*
+.jcode-desktop/
+*.asar
