@@ -496,7 +496,15 @@ ipcMain.on('chat:send', (e, payload) => {
   else if (mode === 'ask') modeInstruction = '[ASK MODE: read-only inspection is fine, but before editing files or running mutating commands, stop and ask the user for approval with a brief summary of what you intend to change.]\n\n' + FORMAT_INSTRUCTION + '\n\n';
   const custom = String(customInstructions || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, 4000).trim();
   const customBlock = custom ? '\n[CUSTOM INSTRUCTIONS FROM USER SETTINGS]\n' + custom + '\n\n' : '';
-  args.push(message.startsWith('/') ? message : modeInstruction + customBlock + message);
+  let cleanMessage = message;
+  if (sModel === 'qwen4-abliterated-iq2xs' || sProvider === 'local-qwen4') {
+    /* Local Qwen4 (2-bit tier) burns its whole output budget in hidden reasoning
+       when the "Reasoning effort: high" hint (prepended by workspace-v3) is present,
+       returning empty replies that look like refusals. The provider config sets
+       reasoning_effort=none at the API level; also strip the hint text here. */
+    cleanMessage = cleanMessage.replace(/^(Use web search to verify current facts and cite sources\. )?Reasoning effort: (low|medium|high)\. Think carefully step by step\.\s*/, '$1');
+  }
+  args.push(cleanMessage.startsWith('/') ? cleanMessage : modeInstruction + customBlock + cleanMessage);
   const child = spawn(bin, args, { cwd: sCwd, windowsHide: true, shell: false, env: { ...process.env, USERPROFILE: process.env.USERPROFILE || HOME_DIR, HOME: process.env.HOME || HOME_DIR } });
   runs.set(id, child);
   let buf = '', sawFinal = false;

@@ -74,22 +74,50 @@
     '   ▀▀▀▀   '
   ].join('\n');
   function welcomeHtml() {
-    const cwd = getCwd() || 'C:\\Users\\tasne';
-    const model = modelLabel();
-    const v = st.version;
-    return '<div class="cc6-welcome">' +
-      '<div class="wl-fig" aria-hidden="true">' + esc(FIG) + '</div>' +
-      '<div class="wl-main">' +
-        '<div class="wl-title">Welcome back' + actionTail() + '</div>' +
-        '<div class="wl-sub">Jcode Code</div>' +
-        '<div class="wl-meta">' + esc(v) + ' · ' + esc(model) + '<br>' +
-        '<span class="dim">cwd</span> ' + esc(cwd) + '</div>' +
-      '</div></div>' +
-      '<div class="cc6-tips">' +
-        '<div class="tip"><b>✳</b><span>Try <code>"edit the file src/app.js"</code> or <code>/tree</code> to explore</span></div>' +
-        '<div class="tip"><b>✳</b><span>Run <code>/help</code> for commands, <code>@</code> to reference files, <code>/model</code> to switch models</span></div>' +
-      '</div>' +
-      '<div class="cc6-howto">Ask Jcode to inspect, explain, edit, debug or refactor this project. It runs tools, edits files and verifies automatically — no approvals — showing every step here.</div>';
+    const suggestions = [
+      ['Explain this project', 'Explain what this project is, how it is structured, and how to run and test it.'],
+      ['Fix the failing tests', 'Run the test suite, find the failures, and fix them.'],
+      ['Review for bugs', 'Review the code for bugs and risks; report findings before editing.'],
+      ['Improve the UI', 'Improve the UI of this project: ']
+    ];
+    return '<span class="cc-star" aria-hidden="true">✻</span>' +
+      '<b>What should we build?</b>' +
+      '<span class="cc-sub">Working in <code>' + esc(projName(getCwd())) + '</code> — I inspect, edit, run and verify, and every change is auto-accepted below — no approvals needed.</span>' +
+      '<div class="cc-suggest">' + suggestions.map(function (s) { return '<button type="button" class="cc-suggest-btn" data-prompt="' + esc(s[1]) + '">' + esc(s[0]) + '</button>'; }).join('') + '</div>' +
+      '<span class="cc-tip">Auto mode is always on — the agent acts without asking for permission.</span>' +
+      '<span class="cc-tip">Every Jcode built-in command is a chip below the prompt — scroll the row sideways to see them all.</span>';
+  }
+  function insertAgentPrompt(text) {
+    const ta = $('#agentTa'); if (!ta) return;
+    ta.focus();
+    ta.value = (ta.value.trim() ? ta.value.replace(/\s+$/, '') + '\n' : '') + text;
+    try { ta.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+  }
+  function buildSlashBar() {
+    const input = $('.agent-input'); if (!input || $('.cc-slashbar', input)) return;
+    const defs = ['swarm', 'skills', 'todo', 'todos', 'plan', 'model', 'models', 'agents', 'subagent', 'review', 'judge', 'autoreview', 'autojudge', 'memory', 'context', 'compact', 'clear', 'rewind', 'btw', 'git', 'commit', 'commit-push', 'effort', 'fast', 'transport', 'remote', 'pair', 'help', 'commands'];
+    const row = document.createElement('div');
+    row.className = 'cc-slashbar';
+    defs.forEach(function (n) {
+      const cmd = '/' + n;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cc-slash';
+      b.textContent = cmd;
+      b.title = 'Jcode built-in: ' + cmd;
+      b.setAttribute('data-cmd', cmd);
+      b.addEventListener('click', function () {
+        if (cmd === '/plan') { cycleMode(); const ta = $('#agentTa'); if (ta) ta.focus(); return; }
+        if (cmd === '/clear') { const c = $('#agentClear'); if (c) { c.click(); return; } }
+        if (cmd === '/init') insertAgentPrompt('/init — inspect this project and draft a CLAUDE.md (or AGENTS.md) with build/test commands and conventions. ');
+        else if (cmd === '/memory') insertAgentPrompt('/memory — note the conventions and gotchas you learn about this project so future sessions reuse them. ');
+        else if (cmd === '/context') insertAgentPrompt('Summarise what is currently in context: open project, attached files and open tabs.');
+        else if (cmd === '/review') insertAgentPrompt('Review the current changes to this project for bugs and risks; make no further edits.');
+        else insertAgentPrompt(cmd + ' ');
+      });
+      row.appendChild(b);
+    });
+    input.appendChild(row);
   }
   function actionTail() { return ''; }
   function ensureWelcome() {
@@ -97,7 +125,7 @@
     if (f.querySelector('.agent-msg,.act-card,.diff-card,.cc6-tree,.cc6-cmdline')) { const w = f.querySelector('.agent-empty'); if (w) w.remove(); return; }
     let w = f.querySelector('.agent-empty');
     if (!w) { w = document.createElement('div'); w.className = 'agent-empty'; f.prepend(w); }
-    if (!w.querySelector('.cc6-welcome')) w.innerHTML = welcomeHtml();
+    if (!w.querySelector('.cc-star')) w.innerHTML = welcomeHtml();
     /* keep cwd/model live when the folder changes (only touch DOM on change,
        otherwise the feed MutationObserver loops forever) */
     const cwd = getCwd() || 'C:\\Users\\tasne';
@@ -739,6 +767,8 @@
     ensureFooter();
     bindInput(); bindFooterWatch();
     subscribeBridge();
+    buildSlashBar();
+    const ta0 = ta(); if (ta0 && !ta0.value) ta0.placeholder = 'Try "fix the failing test in …" — the agent inspects, edits, runs and verifies automatically. Enter runs.';
     const f = feed();
     if (f) {
       const mo = new MutationObserver(() => {
@@ -747,6 +777,10 @@
         if (key !== lastFeedKey) { lastFeedKey = key; }
       });
       mo.observe(f, { childList: true, subtree: true, characterData: true });
+      f.addEventListener('click', function (e) {
+        const b = e.target && e.target.closest ? e.target.closest('.cc-suggest-btn') : null;
+        if (b) insertAgentPrompt(b.getAttribute('data-prompt') || '');
+      });
     }
     const obs = new MutationObserver(() => {
       const code = isCode();
